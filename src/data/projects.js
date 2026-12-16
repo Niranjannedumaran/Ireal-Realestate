@@ -120,6 +120,7 @@ export const PROJECTS = [
     title: 'Ram Nagar', location: 'Chennai', typeName: 'Residential Plot',
     approval: 'DTCP In Progress',
     image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=80',
+    video: '/videos/ram-nagar.mp4',
     gallery: ['https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=80'],
     description: 'Ongoing residential plot project with planned infrastructure development.',
     features: ['DTCP Approval In Progress', 'Infrastructure Planning', 'Strategic Location'],
