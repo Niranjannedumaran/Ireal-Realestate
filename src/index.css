@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #F7F5F0;
+    color: #1A1A1A;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: #C98B32;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid #C98B32;
+    outline-offset: 3px;
+  }
+  input[type=range] { accent-color: #C98B32; }
+}
+
+/* ============================================================
+   TYPOGRAPHY HELPERS
+   ============================================================ */
+.font-serif-display { font-family: 'DM Serif Display', serif; }
+
+/* ============================================================
+   SMOOTH SCROLL
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+
+/* ============================================================
+   HERO GSAP LINE ANIMATION — pre-hidden until GSAP fires
+   ============================================================ */
+.gs-reveal-text .line-inner {
+  display: inline-block;
+  transform: translateY(110%) rotate(2deg);
+  opacity: 0;
+}
+/* Once GSAP fires it animates to y:0, rotation:0, opacity:1 */
+/* In reduced-motion the reduced-motion block below shows them */
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.glass-nav {
+  background: rgba(247, 245, 240, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+}
+
+body.modal-open { overflow: hidden; }
+
+.line-wrapper {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* ============================================================
+   WHATSAPP PULSE  (matches original pulse-ring exactly)
+   ============================================================ */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37,211,102,.7); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+.whatsapp-pulse { animation: pulse-ring 2.5s infinite; }
+
+/* ============================================================
+   CONTENT-REVEAL (IntersectionObserver driven)
+   ============================================================ */
+.content-reveal-item {
+  transition: opacity .52s ease, transform .58s cubic-bezier(.2,.7,.2,1);
+}
+html.has-reveal .content-reveal-item:not(.in-view) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.content-reveal-item.in-view {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* ============================================================
+   PROPERTY CARDS
+   ============================================================ */
+.property-card-content { min-width: 0; }
+.property-card-location { overflow-wrap: anywhere; }
+.property-card-specs > div { min-width: 0; }
+.property-card-specs span { overflow-wrap: anywhere; }
+.property-card-actions > * { min-width: 0; }
+.property-card-price { min-width: 0; overflow-wrap: anywhere; }
+.portfolio-card-badges {
+  max-width: calc(100% - 3.75rem);
+  flex-wrap: wrap;
+  row-gap: .4rem;
+}
+.portfolio-card-badges > span { max-width: 100%; overflow-wrap: anywhere; }
+.portfolio-card-save { flex: 0 0 auto; }
+
+@media (max-width: 380px) {
+  .portfolio-card-badges { gap: .35rem; }
+  .portfolio-card-badges > span { padding-inline: .65rem; font-size: .65rem; }
+}
+
+/* ============================================================
+   JOURNEY (How It Works) SECTION — exact copy from original
+   ============================================================ */
+.journey-card {
+  transition: opacity 560ms ease,
+              transform 560ms cubic-bezier(.2,.7,.2,1),
+              box-shadow .3s ease,
+              border-color .25s ease;
+}
+.journey-card:hover { box-shadow: 0 18px 40px rgba(28,25,23,.09); }
+
+.journey-image img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.journey-card:hover .journey-image img { transform: scale(1.045); }
+
+.journey-heading {
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.journey-animate .journey-heading { opacity: 0; transform: translateY(10px); }
+.journey-animate.journey-visible .journey-heading { opacity: 1; transform: translateY(0); }
+
+.journey-animate .journey-card { opacity: 0; transform: translateY(14px); }
+.journey-animate.journey-visible .journey-card { opacity: 1; transform: translateY(0); }
+.journey-animate.journey-visible .journey-card:nth-of-type(1) { transition-delay: 60ms; }
+.journey-animate.journey-visible .journey-card:nth-of-type(2) { transition-delay: 140ms; }
+.journey-animate.journey-visible .journey-card:nth-of-type(3) { transition-delay: 220ms; }
+.journey-animate.journey-visible .journey-card:nth-of-type(4) { transition-delay: 300ms; }
+
+.journey-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s cubic-bezier(.22,.61,.36,1);
+}
+.journey-visible .journey-line { stroke-dashoffset: 0; }
+
+.journey-node {
+  opacity: 0;
+  transform: scale(.55);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity .55s ease, transform .65s cubic-bezier(.2,.75,.25,1);
+}
+.journey-visible .journey-node {
+  opacity: .85;
+  transform: scale(1);
+  animation: journey-node-breathe 3.2s ease-in-out 1.2s infinite;
+}
+.journey-visible .journey-node:nth-of-type(2) { animation-delay: 1.45s; }
+.journey-visible .journey-node:nth-of-type(3) { animation-delay: 1.7s; }
+@keyframes journey-node-breathe {
+  0%, 100% { opacity: .65; }
+  50%       { opacity: 1; }
+}
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+#toast-notification { transition: opacity .3s ease, transform .3s ease; }
+
+/* ============================================================
+   REDUCED MOTION — kills all animation (exact match to original)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto !important; }
+  .journey-card, .journey-line, .journey-node,
+  .journey-heading, .journey-image img,
+  .content-reveal-item {
+    transition: none !important;
+    animation: none !important;
+  }
+  html.has-reveal .content-reveal-item:not(.in-view),
+  .content-reveal-item.in-view {
+    opacity: 1;
+    transform: none;
+  }
+  .journey-animate .journey-heading,
+  .journey-animate .journey-card {
+    opacity: 1;
+    transform: none;
+  }
+  .journey-line { stroke-dashoffset: 0; }
+  .journey-node { opacity: .85; transform: none; }
+  /* Show GSAP text lines immediately */
+  .gs-reveal-text .line-inner,
+  .gs-title .line-inner {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

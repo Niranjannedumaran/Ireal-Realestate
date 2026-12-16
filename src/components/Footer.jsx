@@ -1,0 +1,111 @@
+import { Mail, MapPin } from 'lucide-react';
+import { getWhatsAppUrl, CONFIG } from '../data/config';
+import WhatsAppIcon from './WhatsAppIcon';
+
+const links = [
+  { href:'#hero',          label:'Home' },
+  { href:'#projects',      label:'Our Projects' },
+  { href:'#reviews',       label:'Reviews' },
+  { href:'#emi-calculator',label:'EMI Calculator' },
+  { href:'#services',      label:'Services' },
+  { href:'#about',         label:'About SVR IREAL CITY' },
+  { href:'#faq',           label:'Buyer FAQs' },
+  { href:'#contact',       label:'Contact' },
+];
+
+export default function Footer() {
+  return (
+    <footer className="bg-stone-950 text-white pt-20 pb-12 relative overflow-hidden border-t border-stone-800">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/40 to-transparent"></div>
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-stone-800">
+
+          {/* Brand */}
+          <div className="lg:col-span-4 space-y-5">
+            <div className="flex items-center gap-3">
+              <img src="/assets/logo-mark.png" alt="SVR IREAL CITY" className="h-10 w-auto" />
+              <div>
+                <span className="text-xl tracking-tight font-bold text-white">SVR IREAL CITY</span>
+                <span className="block text-[10px] tracking-widest uppercase font-semibold text-amber-400">ISO 9001:2015 · {CONFIG.experience} Experience</span>
+              </div>
+            </div>
+            <p className="text-stone-400 text-sm leading-relaxed max-w-sm">
+              ISO 9001:2015 certified real estate developer founded by <strong className="text-stone-300">Chairman {CONFIG.chairmanName}</strong>. DTCP approved residential plots across Chennai.
+            </p>
+            <div className="flex items-center gap-3 text-xs text-stone-400">
+              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              Direct WhatsApp Inquiries Available
+            </div>
+          </div>
+
+          {/* Nav */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="text-xs uppercase tracking-widest text-amber-400 font-bold">Navigation</h4>
+            <ul className="space-y-2.5 text-sm text-stone-400">
+              {links.map(l => (
+                <li key={l.href}>
+                  <a href={l.href} className="hover:text-white transition-colors">{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Projects */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-xs uppercase tracking-widest text-amber-400 font-bold">Completed Projects</h4>
+            <ul className="text-xs text-stone-400 space-y-1.5">
+              {['Varunapriya Nagar','Srinivasa Nagar','MMM City','Hasini Farm Land','Paradise Village','Arjun Garden','Manimekalai Nagar','Krishna Avenue'].map(p => (
+                <li key={p}>
+                  <a href="#projects" className="hover:text-amber-300 transition-colors flex items-center gap-1.5">
+                    <span className="text-emerald-400 font-bold">✓</span> {p}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-xs uppercase tracking-widest text-amber-400 font-bold">Contact Us</h4>
+
+            <div className="space-y-3 text-xs text-stone-400">
+              <div className="flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 text-amber-500 mt-0.5 shrink-0" />
+                <div>
+                  <div className="text-stone-300 font-semibold mb-0.5">Head Office</div>
+                  <div className="leading-relaxed">{CONFIG.headOffice}</div>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 text-amber-500 mt-0.5 shrink-0" />
+                <div>
+                  <div className="text-stone-300 font-semibold mb-0.5">Branch Office</div>
+                  <div className="leading-relaxed">{CONFIG.branchOffice}</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <a href={`mailto:${CONFIG.businessEmail}`} className="text-stone-400 hover:text-white transition-colors">
+                  {CONFIG.businessEmail}
+                </a>
+              </div>
+            </div>
+
+            <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer"
+               className="inline-flex items-center gap-2 bg-[#25D366] text-white px-4 py-2.5 rounded-full text-xs font-semibold hover:bg-emerald-600 transition-colors">
+              <WhatsAppIcon className="w-4 h-4" />
+              Message on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-stone-500">
+          <div>© 2025 SVR IREAL CITY. All rights reserved. ISO 9001:2015 · {CONFIG.experience} Experience · Chairman: {CONFIG.chairmanName}</div>
+          <div className="text-[11px] text-stone-600 text-center md:text-right">
+            Specifications subject to verification. Contact for latest project information.
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
