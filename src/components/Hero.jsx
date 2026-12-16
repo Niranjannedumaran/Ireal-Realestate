@@ -3,6 +3,7 @@ import { ArrowDown, BadgeCheck, Shield } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/config';
 import { runHeroTimeline, setupVideoObserver } from '../hooks/useAnimations';
 import WhatsAppIcon from './WhatsAppIcon';
+import ProjectVideo from './ProjectVideo';
 
 export default function Hero() {
   const waUrl = getWhatsAppUrl();
@@ -86,21 +87,16 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Hero video — gs-hero-main */}
+      {/* Hero video — gs-hero-main — SVR intro video, autoplay muted, user can unmute */}
       <div className="gs-hero-main w-full h-[50vh] md:h-[65vh] rounded-[2rem] overflow-hidden relative shadow-2xl border border-stone-200">
         <div className="absolute inset-0 bg-stone-950/20 z-10 rounded-[2rem] pointer-events-none"></div>
-        <video
-          src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/generated-videos/9109ecbb-cdc4-4815-981e-2ea83be13765/1779682946127-64f8684a-b85f-4722-9f37-cc3ca5858b50.mp4"
+        <ProjectVideo
+          src="/videos/svr-intro.mp4"
           poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80"
-          data-loop="true"
-          muted
-          playsInline
-          preload="metadata"
-          loop
-          aria-label="Contemporary residential architectural property"
-          className="w-full h-full object-cover object-center scale-105"
+          autoplay={true}
+          className="w-full h-full"
         />
-        <div className="absolute bottom-6 left-6 z-20 bg-stone-950/80 backdrop-blur-md text-white px-5 py-3 rounded-2xl border border-white/10 flex items-center gap-3">
+        <div className="absolute bottom-6 left-6 z-20 bg-stone-950/80 backdrop-blur-md text-white px-5 py-3 rounded-2xl border border-white/10 flex items-center gap-3 pointer-events-none">
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></div>
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-amber-300">Active Chennai Projects</div>
