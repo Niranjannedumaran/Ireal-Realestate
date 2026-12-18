@@ -27,6 +27,7 @@ import {
 } from './hooks/useAnimations';
 import { getWhatsAppUrl, OWNER_NAME } from './data/config';
 import { PROJECTS } from './data/projects';
+import { SITES } from './data/sites';
 import ProjectModal from './components/ProjectModal';
 
 /* ─── Featured carousel projects ──────────────────────────── */
@@ -387,30 +388,28 @@ export default function App() {
         {/* ── ABOUT ────────────────────────────────────────── */}
         <About />
 
-        {/* ── LOCALITIES ───────────────────────────────────── */}
-        <section id="localities" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto bg-stone-900 rounded-[2rem] my-8 scroll-mt-24">
+        {/* ── OUR SITES ────────────────────────────────────── */}
+        <section id="sites" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto bg-stone-900 rounded-[2rem] my-8 scroll-mt-24">
           <div className="mb-10">
-            <span className="text-xs uppercase font-bold tracking-widest text-amber-400 block mb-2">Chennai Localities</span>
-            <h2 className="text-3xl sm:text-4xl font-serif-display font-normal text-white mb-4">Prime Chennai Corridors</h2>
-            <p className="text-stone-400 text-sm max-w-2xl">Market rate insights for key Chennai locations where SVR IREAL CITY operates.</p>
+            <div className="flex flex-wrap items-center gap-3 mb-2">
+              <span className="text-xs uppercase font-bold tracking-widest text-amber-400">Our Sites</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-300 bg-stone-800 px-2.5 py-1 rounded-full border border-stone-700">Indicative rates · Dec 2026</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-serif-display font-normal text-white mb-4">Our Locations</h2>
+            <p className="text-stone-400 text-sm max-w-2xl">SVR IREAL CITY developments across Chennai&apos;s key growth corridors and surrounding towns. Average rates are indicative and vary by plot, road access and approval status.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              { name:'OMR IT Expressway', tag:'High Rental Yield', price:'₹5,200–₹7,800/sq.ft', desc:'Home to TIDEL, Ascendas, and ELCOT SEZ. High demand from tech professionals with future Metro connectivity.' },
-              { name:'ECR Coastal Belt', tag:'Scenic Luxury', price:'₹8,500–₹14,000/sq.ft', desc:'Chennai\'s premier coastal highway. Known for open sea air, low-density zoning, and luxury independent villas.' },
-              { name:'Anna Nagar', tag:'Prime Central', price:'₹12,000–₹18,000/sq.ft', desc:'Chennai\'s master-planned elite residential haven. Wide avenues, premium retail, and metro stations.' },
-              { name:'Adyar & South Coast', tag:'Elite Residential', price:'₹14,000–₹22,000/sq.ft', desc:'Quiet, cultured residential pocket along the Adyar river basin and Besant Nagar beach.' },
-              { name:'Velachery', tag:'Retail & Transit', price:'₹6,500–₹9,200/sq.ft', desc:'Strategic bridge connecting South Chennai with airport transit, OMR, and Central city.' },
-              { name:'Medavakkam & Porur', tag:'High Growth & Plots', price:'₹4,200–₹6,800/sq.ft', desc:'Rapidly appreciating suburban hubs with outstanding value for residential plots and gated layouts.' },
-            ].map(loc => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {SITES.map(loc => (
               <div key={loc.name} className="content-reveal-item bg-stone-800/80 rounded-2xl p-6 border border-stone-700/80 hover:border-amber-500/60 transition-all flex flex-col justify-between group">
                 <div>
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 className="text-2xl font-serif-display text-white">{loc.name}</h3>
-                    <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full shrink-0 ml-2">{loc.tag}</span>
+                  <div className="flex justify-between items-start gap-2 mb-3">
+                    <h3 className="text-xl sm:text-2xl font-serif-display text-white leading-tight">{loc.name}</h3>
+                    <span className="text-[10px] sm:text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full shrink-0">{loc.tag}</span>
                   </div>
-                  <p className="text-stone-300 text-xs leading-relaxed mb-4">{loc.desc}</p>
-                  <div className="text-xs text-stone-400 mb-5">Avg: {loc.price}</div>
+                  <p className="text-stone-300 text-xs leading-relaxed mb-4">{loc.description}</p>
+                  <div className="text-xs text-stone-400 mb-5">
+                    Avg: <span className="text-stone-200 font-semibold">{loc.price}</span>
+                  </div>
                 </div>
                 <a href="#projects" className="w-full py-2.5 rounded-xl bg-stone-700 hover:bg-amber-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
                   <span>Explore Projects</span>

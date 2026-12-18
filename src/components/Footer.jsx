@@ -5,6 +5,7 @@ import WhatsAppIcon from './WhatsAppIcon';
 const links = [
   { href:'#hero',          label:'Home' },
   { href:'#projects',      label:'Our Projects' },
+  { href:'#sites',         label:'Our Sites' },
   { href:'#reviews',       label:'Reviews' },
   { href:'#emi-calculator',label:'EMI Calculator' },
   { href:'#services',      label:'Services' },
