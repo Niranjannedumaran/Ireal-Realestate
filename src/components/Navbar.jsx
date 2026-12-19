@@ -1,19 +1,21 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Heart } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { getWhatsAppUrl, OWNER_NAME } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
 const desktopNavLinks = [
-  { to: '/locations',       label: 'Locations' },
-  { to: '/#reviews',        label: 'Reviews' },
-  { to: '/#milestones',     label: '15 Years' },
-  { to: '/#emi-calculator', label: 'EMI Calculator' },
-  { to: '/#services',       label: 'Services' },
-  { to: '/#about',          label: 'About' },
-  { to: '/#faq',            label: 'FAQ' },
-  { to: '/#contact',        label: 'Contact' },
+  { to: '/',               label: 'Home' },
+  { to: '/projects',       label: 'Projects' },
+  { to: '/locations',      label: 'Locations' },
+  { to: '/#reviews',       label: 'Reviews' },
+  { to: '/#milestones',    label: '15 Years' },
+  { to: '/#emi-calculator',label: 'EMI Calculator' },
+  { to: '/#services',      label: 'Services' },
+  { to: '/#about',         label: 'About' },
+  { to: '/#faq',           label: 'FAQ' },
+  { to: '/#contact',       label: 'Contact' },
 ];
 
 const mobileNavLinks = [
@@ -29,7 +31,7 @@ const mobileNavLinks = [
   { to: '/#contact',      label: 'Contact' },
 ];
 
-export default function Navbar({ savedCount = 0 }) {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
   const waUrl = getWhatsAppUrl();
   const drawerRef = useRef(null);
@@ -57,7 +59,7 @@ export default function Navbar({ savedCount = 0 }) {
 
   return (
     <header className="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
-      <div className="gs-nav max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 py-3 flex justify-between items-center">
+      <div className="gs-nav max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-8 xl:px-12 py-3 flex justify-between items-center">
 
         {/* ── Logo ── */}
         <Link to="/"
@@ -71,7 +73,7 @@ export default function Navbar({ savedCount = 0 }) {
         </Link>
 
         {/* ── Desktop Nav (lg and up) ── */}
-        <nav className="hidden lg:flex items-center gap-3 xl:gap-4 2xl:gap-5 text-[10px] xl:text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider text-stone-700"
+        <nav className="hidden lg:flex items-center gap-2 xl:gap-2.5 text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider text-stone-700"
              aria-label="Main Navigation">
           {desktopNavLinks.map(l => (
             <Link key={l.to} to={l.to} className="hover:text-amber-700 transition-colors py-1 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
@@ -82,12 +84,6 @@ export default function Navbar({ savedCount = 0 }) {
 
         {/* ── Desktop Actions (lg and up) ── */}
         <div className="hidden lg:flex items-center gap-2">
-          <button type="button" aria-label={`Saved projects (${savedCount})`}
-                  className="hidden 2xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 hover:border-stone-900 bg-white/80 hover:bg-white text-stone-800 text-xs font-semibold transition-all shadow-sm">
-            <Heart className="w-4 h-4 text-rose-500" aria-hidden="true" />
-            <span>Saved ({savedCount})</span>
-          </button>
-
           {/* WhatsApp button with real icon */}
           <a href={waUrl} target="_blank" rel="noopener noreferrer"
              aria-label={`Chat with ${OWNER_NAME} on WhatsApp`}
