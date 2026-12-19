@@ -5,7 +5,18 @@ import { getWhatsAppUrl, OWNER_NAME } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
-const navLinks = [
+const desktopNavLinks = [
+  { to: '/',            label: 'Home' },
+  { to: '/projects',    label: 'Projects' },
+  { to: '/locations',   label: 'Locations' },
+  { to: '/#reviews',    label: 'Reviews' },
+  { to: '/#services',   label: 'Services' },
+  { to: '/#about',      label: 'About' },
+  { to: '/#faq',        label: 'FAQ' },
+  { to: '/#contact',    label: 'Contact' },
+];
+
+const mobileNavLinks = [
   { to: '/',              label: 'Home' },
   { to: '/projects',      label: 'Projects' },
   { to: '/locations',     label: 'Locations' },
@@ -59,18 +70,18 @@ export default function Navbar({ savedCount = 0 }) {
           </div>
         </Link>
 
-        {/* ── Desktop Nav ── */}
-        <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider text-stone-700"
+        {/* ── Desktop Nav (xl and up) ── */}
+        <nav className="hidden xl:flex items-center gap-5 2xl:gap-6 text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider text-stone-700"
              aria-label="Main Navigation">
-          {navLinks.map(l => (
+          {desktopNavLinks.map(l => (
             <Link key={l.to} to={l.to} className="hover:text-amber-700 transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
               {l.label}
             </Link>
           ))}
         </nav>
 
-        {/* ── Desktop Actions ── */}
-        <div className="hidden md:flex items-center gap-2.5">
+        {/* ── Desktop Actions (xl and up) ── */}
+        <div className="hidden xl:flex items-center gap-2.5">
           <button type="button" aria-label={`Saved projects (${savedCount})`}
                   className="hidden 2xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 hover:border-stone-900 bg-white/80 hover:bg-white text-stone-800 text-xs font-semibold transition-all shadow-sm">
             <Heart className="w-4 h-4 text-rose-500" aria-hidden="true" />
@@ -90,8 +101,12 @@ export default function Navbar({ savedCount = 0 }) {
           </Link>
         </div>
 
-        {/* ── Mobile Controls ── */}
-        <div className="flex items-center gap-1.5 xl:hidden">
+        {/* ── Mobile / Tablet Controls (below xl) ── */}
+        <div className="flex xl:hidden items-center gap-1.5">
+          <Link to="/projects"
+                className="hidden sm:inline-flex items-center gap-1.5 bg-stone-900 text-white rounded-full px-4 py-2 hover:bg-amber-700 transition-all text-xs font-medium shadow-sm">
+            View Projects
+          </Link>
           <a href={waUrl} target="_blank" rel="noopener noreferrer"
              aria-label={`Chat with ${OWNER_NAME} on WhatsApp`}
              className="p-2 rounded-full text-[#25D366] hover:bg-emerald-50 transition-colors">
@@ -139,7 +154,7 @@ export default function Navbar({ savedCount = 0 }) {
 
               {/* Links */}
               <nav className="flex flex-col space-y-3.5 py-6 text-sm font-medium text-stone-800" aria-label="Mobile Navigation">
-                {navLinks.map(l => (
+                {mobileNavLinks.map(l => (
                   <Link key={l.to} to={l.to} onClick={() => setOpen(false)}
                         className="hover:text-amber-700 transition-colors py-1.5 flex items-center justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
                     <span>{l.label}</span>
