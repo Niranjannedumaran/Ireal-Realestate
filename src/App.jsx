@@ -393,10 +393,10 @@ export default function App() {
           <div className="mb-10">
             <div className="flex flex-wrap items-center gap-3 mb-2">
               <span className="text-xs uppercase font-bold tracking-widest text-amber-400">Our Sites</span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-300 bg-stone-800 px-2.5 py-1 rounded-full border border-stone-700">Indicative rates · Dec 2026</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-300 bg-stone-800 px-2.5 py-1 rounded-full border border-stone-700">12 Locations</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif-display font-normal text-white mb-4">Our Locations</h2>
-            <p className="text-stone-400 text-sm max-w-2xl">SVR IREAL CITY developments across Chennai&apos;s key growth corridors and surrounding towns. Average rates are indicative and vary by plot, road access and approval status.</p>
+            <p className="text-stone-400 text-sm max-w-2xl">SVR IREAL CITY developments across Chennai&apos;s key growth corridors and surrounding towns. Explore what each location is best suited for.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {SITES.map(loc => (
@@ -408,7 +408,8 @@ export default function App() {
                   </div>
                   <p className="text-stone-300 text-xs leading-relaxed mb-4">{loc.description}</p>
                   <div className="text-xs text-stone-400 mb-5">
-                    Avg: <span className="text-stone-200 font-semibold">{loc.price}</span>
+                    <span className="text-amber-400 font-semibold">Ideal for:</span>{' '}
+                    <span className="text-stone-200 font-medium">{loc.idealFor}</span>
                   </div>
                 </div>
                 <a href="#projects" className="w-full py-2.5 rounded-xl bg-stone-700 hover:bg-amber-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
