@@ -8,7 +8,6 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 const desktopNavLinks = [
   { to: '/locations',      label: 'Locations' },
   { to: '/#reviews',       label: 'Reviews' },
-  { to: '/#milestones',    label: '15 Years' },
   { to: '/#emi-calculator',label: 'EMI Calculator' },
   { to: '/#services',      label: 'Services' },
   { to: '/#about',         label: 'About' },
@@ -21,7 +20,6 @@ const mobileNavLinks = [
   { to: '/projects',      label: 'Projects' },
   { to: '/locations',     label: 'Locations' },
   { to: '/#reviews',      label: 'Reviews' },
-  { to: '/#milestones',   label: '15 Years' },
   { to: '/#emi-calculator', label: 'EMI Calculator' },
   { to: '/#services',     label: 'Services' },
   { to: '/#about',        label: 'About' },
@@ -64,17 +62,17 @@ export default function Navbar() {
               aria-label="SVR IREAL CITY – Home"
               className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg p-1">
           <img src="/assets/logo-mark.png" alt="" className="h-10 sm:h-12 w-auto transition-transform group-hover:scale-105" />
-          <div className="hidden sm:block lg:hidden xl:block">
+          <div className="hidden sm:block">
             <span className="block text-xs tracking-widest uppercase font-bold text-stone-900">SVR IREAL CITY</span>
             <span className="block text-[9px] tracking-wider uppercase font-semibold text-stone-500 -mt-0.5">ISO 9001 : 2015</span>
           </div>
         </Link>
 
         {/* ── Desktop Nav (lg and up) ── */}
-        <nav className="hidden lg:flex items-center gap-2 xl:gap-2.5 text-[10px] xl:text-[11px] font-semibold uppercase tracking-wider text-stone-700"
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-4 2xl:gap-5 text-[10px] xl:text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider text-stone-700"
              aria-label="Main Navigation">
           {desktopNavLinks.map(l => (
-            <Link key={l.to} to={l.to} className="hover:text-amber-700 transition-colors py-1 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
+            <Link key={l.to} to={l.to} className="hover:text-amber-700 transition-colors py-1 whitespace-nowrap leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
               {l.label}
             </Link>
           ))}
