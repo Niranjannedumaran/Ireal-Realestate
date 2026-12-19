@@ -1,17 +1,24 @@
+import { Link } from 'react-router-dom';
 import { Mail, MapPin } from 'lucide-react';
 import { getWhatsAppUrl, CONFIG } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
+import { slugify } from '../utils/slug';
 
 const links = [
-  { href:'#hero',          label:'Home' },
-  { href:'#projects',      label:'Our Projects' },
-  { href:'#sites',         label:'Our Sites' },
-  { href:'#reviews',       label:'Reviews' },
-  { href:'#emi-calculator',label:'EMI Calculator' },
-  { href:'#services',      label:'Services' },
-  { href:'#about',         label:'About SVR IREAL CITY' },
-  { href:'#faq',           label:'Buyer FAQs' },
-  { href:'#contact',       label:'Contact' },
+  { to:'/#hero',          label:'Home' },
+  { to:'/projects',       label:'Our Projects' },
+  { to:'/locations',      label:'Our Sites' },
+  { to:'/#reviews',       label:'Reviews' },
+  { to:'/#emi-calculator',label:'EMI Calculator' },
+  { to:'/#services',      label:'Services' },
+  { to:'/#about',         label:'About SVR IREAL CITY' },
+  { to:'/#faq',           label:'Buyer FAQs' },
+  { to:'/#contact',       label:'Contact' },
+];
+
+const completedProjects = [
+  'Varunapriya Nagar', 'Srinivasa Nagar', 'MMM City', 'Hasini Farm Land',
+  'Paradise Village', 'Arjun Garden', 'Manimekalai Nagar', 'Krishna Avenue',
 ];
 
 export default function Footer() {
@@ -44,8 +51,8 @@ export default function Footer() {
             <h4 className="text-xs uppercase tracking-widest text-amber-400 font-bold">Navigation</h4>
             <ul className="space-y-2.5 text-sm text-stone-400">
               {links.map(l => (
-                <li key={l.href}>
-                  <a href={l.href} className="hover:text-white transition-colors">{l.label}</a>
+                <li key={l.to}>
+                  <Link to={l.to} className="hover:text-white transition-colors">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -55,11 +62,11 @@ export default function Footer() {
           <div className="lg:col-span-3 space-y-4">
             <h4 className="text-xs uppercase tracking-widest text-amber-400 font-bold">Completed Projects</h4>
             <ul className="text-xs text-stone-400 space-y-1.5">
-              {['Varunapriya Nagar','Srinivasa Nagar','MMM City','Hasini Farm Land','Paradise Village','Arjun Garden','Manimekalai Nagar','Krishna Avenue'].map(p => (
+              {completedProjects.map(p => (
                 <li key={p}>
-                  <a href="#projects" className="hover:text-amber-300 transition-colors flex items-center gap-1.5">
-                    <span className="text-emerald-400 font-bold">✓</span> {p}
-                  </a>
+                  <Link to={`/projects/${slugify(p)}`} className="hover:text-amber-300 transition-colors flex items-center gap-1.5">
+                    <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span> {p}
+                  </Link>
                 </li>
               ))}
             </ul>

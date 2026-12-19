@@ -117,12 +117,14 @@ export default function ProjectVideo({ src, poster, autoplay = false, className 
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onClick={!autoplay ? togglePlay : undefined}
+        aria-label="Project video"
       />
 
       {/* Play/Pause overlay (non-autoplay only) */}
       {!autoplay && (
         <div
           onClick={togglePlay}
+          aria-hidden="true"
           className={`absolute inset-0 flex items-center justify-center cursor-pointer transition-opacity duration-300 ${
             playing && !showControls ? 'opacity-0' : 'opacity-100'
           }`}
@@ -138,11 +140,13 @@ export default function ProjectVideo({ src, poster, autoplay = false, className 
       {/* Mute toggle for autoplay (always visible) */}
       {autoplay && (
         <button
+          type="button"
           onClick={toggleMute}
-          className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center border border-white/20 hover:bg-black/80 transition-colors"
+          aria-label={muted ? 'Turn on video sound' : 'Mute video sound'}
           title={muted ? 'Turn on sound' : 'Mute'}
+          className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center border border-white/20 hover:bg-black/80 transition-colors"
         >
-          {muted ? <VolumeX className="w-4 h-4 text-white" /> : <Volume2 className="w-4 h-4 text-white" />}
+          {muted ? <VolumeX className="w-4 h-4 text-white" aria-hidden="true" /> : <Volume2 className="w-4 h-4 text-white" aria-hidden="true" />}
         </button>
       )}
 
@@ -156,6 +160,7 @@ export default function ProjectVideo({ src, poster, autoplay = false, className 
             type="range" min={0} max={100} step={0.1}
             value={progress}
             onChange={onSeek}
+            aria-label="Seek video"
             className="w-full h-1 mb-2 cursor-pointer accent-amber-500"
             style={{ accentColor: '#C98B32' }}
           />
@@ -163,10 +168,10 @@ export default function ProjectVideo({ src, poster, autoplay = false, className 
           <div className="flex items-center justify-between gap-2">
             {/* Left: play + time */}
             <div className="flex items-center gap-2">
-              <button onClick={togglePlay} className="text-white hover:text-amber-400 transition-colors">
+              <button type="button" onClick={togglePlay} aria-label={playing ? 'Pause video' : 'Play video'} className="text-white hover:text-amber-400 transition-colors">
                 {playing
-                  ? <Pause className="w-4 h-4" />
-                  : <Play className="w-4 h-4" />
+                  ? <Pause className="w-4 h-4" aria-hidden="true" />
+                  : <Play className="w-4 h-4" aria-hidden="true" />
                 }
               </button>
               <span className="text-[10px] text-stone-300 font-mono">
@@ -178,16 +183,17 @@ export default function ProjectVideo({ src, poster, autoplay = false, className 
             <div className="flex items-center gap-3">
               {/* Volume */}
               <div className="flex items-center gap-1.5">
-                <button onClick={toggleMute} className="text-white hover:text-amber-400 transition-colors">
+                <button type="button" onClick={toggleMute} aria-label={muted || volume === 0 ? 'Unmute video' : 'Mute video'} className="text-white hover:text-amber-400 transition-colors">
                   {muted || volume === 0
-                    ? <VolumeX className="w-3.5 h-3.5" />
-                    : <Volume2 className="w-3.5 h-3.5" />
+                    ? <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
+                    : <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                   }
                 </button>
                 <input
                   type="range" min={0} max={1} step={0.05}
                   value={muted ? 0 : volume}
                   onChange={onVolumeChange}
+                  aria-label="Video volume"
                   className="w-14 h-1 cursor-pointer"
                   style={{ accentColor: '#C98B32' }}
                 />
@@ -197,6 +203,7 @@ export default function ProjectVideo({ src, poster, autoplay = false, className 
               <select
                 value={speed}
                 onChange={onSpeedChange}
+                aria-label="Playback speed"
                 className="text-[10px] bg-black/60 text-white border border-white/20 rounded px-1 py-0.5 cursor-pointer focus:outline-none"
               >
                 {[0.5, 0.75, 1, 1.25, 1.5, 2].map(s => (

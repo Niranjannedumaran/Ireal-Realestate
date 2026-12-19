@@ -1,79 +1,109 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Heart } from 'lucide-react';
 import { getWhatsAppUrl, OWNER_NAME } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 const navLinks = [
-  { href: '#hero',          label: 'Home' },
-  { href: '#projects',      label: 'Projects' },
-  { href: '#reviews',       label: 'Reviews' },
-  { href: '#milestones',    label: '15 Years' },
-  { href: '#emi-calculator',label: 'EMI Calculator' },
-  { href: '#services',      label: 'Services' },
-  { href: '#about',         label: 'About' },
-  { href: '#faq',           label: 'FAQ' },
-  { href: '#contact',       label: 'Contact' },
+  { to: '/',              label: 'Home' },
+  { to: '/projects',      label: 'Projects' },
+  { to: '/locations',     label: 'Locations' },
+  { to: '/#reviews',      label: 'Reviews' },
+  { to: '/#milestones',   label: '15 Years' },
+  { to: '/#emi-calculator', label: 'EMI Calculator' },
+  { to: '/#services',     label: 'Services' },
+  { to: '/#about',        label: 'About' },
+  { to: '/#faq',          label: 'FAQ' },
+  { to: '/#contact',      label: 'Contact' },
 ];
 
 export default function Navbar({ savedCount = 0 }) {
   const [open, setOpen] = useState(false);
   const waUrl = getWhatsAppUrl();
+  const drawerRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const location = useLocation();
+
+  useFocusTrap(open, drawerRef, {
+    onEscape: () => setOpen(false),
+    initialFocusRef: closeBtnRef,
+  });
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
+  // Close the drawer if navigation happens from browser back/forward.
+  useEffect(() => {
+    setOpen(false);
+  }, [location.key]);
 
   return (
     <header className="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
       <div className="gs-nav max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 py-3 flex justify-between items-center">
 
         {/* ── Logo ── */}
-        <a href="#hero"
-           className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus:ring-2 focus:ring-amber-500 rounded-lg p-1">
-          <img src="/assets/logo-mark.png" alt="SVR IREAL CITY"
-               className="h-10 sm:h-12 w-auto transition-transform group-hover:scale-105" />
+        <Link to="/"
+              aria-label="SVR IREAL CITY – Home"
+              className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg p-1">
+          <img src="/assets/logo-mark.png" alt="" className="h-10 sm:h-12 w-auto transition-transform group-hover:scale-105" />
           <div className="hidden sm:block">
             <span className="block text-xs tracking-widest uppercase font-bold text-stone-900">SVR IREAL CITY</span>
             <span className="block text-[9px] tracking-wider uppercase font-semibold text-stone-500 -mt-0.5">ISO 9001 : 2015</span>
           </div>
-        </a>
+        </Link>
 
         {/* ── Desktop Nav ── */}
-        <nav className="hidden xl:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-stone-700"
+        <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider text-stone-700"
              aria-label="Main Navigation">
           {navLinks.map(l => (
-            <a key={l.href} href={l.href} className="hover:text-amber-700 transition-colors py-1">
+            <Link key={l.to} to={l.to} className="hover:text-amber-700 transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         {/* ── Desktop Actions ── */}
         <div className="hidden md:flex items-center gap-2.5">
-          <button className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 hover:border-stone-900 bg-white/80 hover:bg-white text-stone-800 text-xs font-semibold transition-all shadow-sm">
-            <Heart className="w-4 h-4 text-rose-500" />
+          <button type="button" aria-label={`Saved projects (${savedCount})`}
+                  className="hidden 2xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 hover:border-stone-900 bg-white/80 hover:bg-white text-stone-800 text-xs font-semibold transition-all shadow-sm">
+            <Heart className="w-4 h-4 text-rose-500" aria-hidden="true" />
             <span>Saved ({savedCount})</span>
           </button>
 
           {/* WhatsApp button with real icon */}
           <a href={waUrl} target="_blank" rel="noopener noreferrer"
              className="inline-flex items-center gap-2 bg-[#25D366]/10 text-emerald-800 border border-[#25D366]/40 px-4 py-2 rounded-full text-xs font-bold hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all shadow-sm group">
-            <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:text-white transition-colors" />
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:text-white transition-colors" aria-hidden="true" />
             <span>WhatsApp {OWNER_NAME}</span>
           </a>
 
-          <a href="#projects"
-             className="inline-flex items-center gap-1.5 bg-stone-900 text-white rounded-full px-5 py-2 hover:bg-amber-700 transition-all text-xs font-medium shadow-sm">
+          <Link to="/projects"
+                className="inline-flex items-center gap-1.5 bg-stone-900 text-white rounded-full px-5 py-2 hover:bg-amber-700 transition-all text-xs font-medium shadow-sm">
             View Projects
-          </a>
+          </Link>
         </div>
 
         {/* ── Mobile Controls ── */}
         <div className="flex items-center gap-1.5 xl:hidden">
           <a href={waUrl} target="_blank" rel="noopener noreferrer"
-             aria-label="Chat on WhatsApp"
+             aria-label={`Chat with ${OWNER_NAME} on WhatsApp`}
              className="p-2 rounded-full text-[#25D366] hover:bg-emerald-50 transition-colors">
-            <WhatsAppIcon className="w-5 h-5" />
+            <WhatsAppIcon className="w-5 h-5" aria-hidden="true" />
           </a>
-          <button onClick={() => setOpen(true)} aria-label="Open menu"
+          <button type="button" onClick={() => setOpen(true)}
+                  aria-label="Open navigation menu"
+                  aria-expanded={open}
+                  aria-controls="mobile-navigation"
+                  aria-haspopup="dialog"
                   className="p-2 rounded-xl text-stone-800 hover:bg-stone-200/60 transition-colors">
-            <Menu className="w-6 h-6" />
+            <Menu className="w-6 h-6" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -82,32 +112,41 @@ export default function Navbar({ savedCount = 0 }) {
       {open && (
         <div className="fixed inset-0 bg-stone-950/60 backdrop-blur-sm z-50 xl:hidden"
              onClick={() => setOpen(false)}>
-          <div className="fixed top-0 right-0 w-4/5 max-w-sm h-full bg-[#FAF8F5] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto"
-               onClick={e => e.stopPropagation()}>
+          <div
+            ref={drawerRef}
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mobile-menu-title"
+            tabIndex={-1}
+            className="fixed top-0 right-0 w-4/5 max-w-sm h-full bg-[#FAF8F5] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto focus:outline-none"
+            onClick={e => e.stopPropagation()}
+          >
 
             {/* Drawer header */}
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-stone-200">
                 <div className="flex items-center gap-2">
-                  <img src="/assets/logo-mark.png" alt="SVR IREAL CITY" className="h-8 w-auto" />
-                  <span className="font-bold text-sm text-stone-900">SVR IREAL CITY</span>
+                  <img src="/assets/logo-mark.png" alt="" className="h-8 w-auto" />
+                  <span id="mobile-menu-title" className="font-bold text-sm text-stone-900">SVR IREAL CITY</span>
                 </div>
-                <button onClick={() => setOpen(false)} aria-label="Close menu"
-                        className="p-2 rounded-full text-stone-600 hover:bg-stone-200 transition-colors">
-                  <X className="w-6 h-6" />
+                <button type="button" ref={closeBtnRef} onClick={() => setOpen(false)}
+                        aria-label="Close navigation menu"
+                        className="p-2 rounded-full text-stone-600 hover:bg-stone-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+                  <X className="w-6 h-6" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Links */}
-              <nav className="flex flex-col space-y-3.5 py-6 text-sm font-medium text-stone-800">
+              <nav className="flex flex-col space-y-3.5 py-6 text-sm font-medium text-stone-800" aria-label="Mobile Navigation">
                 {navLinks.map(l => (
-                  <a key={l.href} href={l.href} onClick={() => setOpen(false)}
-                     className="hover:text-amber-700 transition-colors py-1.5 flex items-center justify-between">
+                  <Link key={l.to} to={l.to} onClick={() => setOpen(false)}
+                        className="hover:text-amber-700 transition-colors py-1.5 flex items-center justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
                     <span>{l.label}</span>
-                    <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
-                  </a>
+                  </Link>
                 ))}
               </nav>
             </div>
@@ -116,13 +155,13 @@ export default function Navbar({ savedCount = 0 }) {
             <div className="space-y-3 pt-6 border-t border-stone-200">
               <a href={waUrl} target="_blank" rel="noopener noreferrer"
                  className="w-full flex items-center justify-center gap-2.5 bg-[#25D366] text-white py-3.5 px-4 rounded-xl font-semibold shadow hover:bg-emerald-600 transition-colors text-sm">
-                <WhatsAppIcon className="w-5 h-5" />
+                <WhatsAppIcon className="w-5 h-5" aria-hidden="true" />
                 <span>Chat on WhatsApp</span>
               </a>
-              <a href="#contact" onClick={() => setOpen(false)}
-                 className="w-full flex items-center justify-center gap-2 bg-stone-900 text-white py-3 px-4 rounded-xl font-medium hover:bg-stone-800 transition-colors text-sm">
+              <Link to="/#contact" onClick={() => setOpen(false)}
+                    className="w-full flex items-center justify-center gap-2 bg-stone-900 text-white py-3 px-4 rounded-xl font-medium hover:bg-stone-800 transition-colors text-sm">
                 Send Inquiry
-              </a>
+              </Link>
               <p className="text-center text-xs text-stone-500">SVR IREAL CITY · Chennai, Tamil Nadu</p>
             </div>
           </div>

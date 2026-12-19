@@ -25,7 +25,7 @@ const REDUCED =
    1.  SMOOTH SCROLL — wires all <a href="#..."> clicks
    ══════════════════════════════════════════════════════════════ */
 export function setupSmoothScroll() {
-  document.addEventListener('click', e => {
+  const handleClick = e => {
     const anchor = e.target.closest('a[href^="#"]');
     if (!anchor) return;
     const id = anchor.getAttribute('href').slice(1);
@@ -36,6 +36,20 @@ export function setupSmoothScroll() {
     const offset = 96; // matches scroll-padding-top: 6rem
     const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo({ top, behavior: REDUCED ? 'auto' : 'smooth' });
+  };
+  document.addEventListener('click', handleClick);
+  return () => document.removeEventListener('click', handleClick);
+}
+
+/* Kill ScrollTrigger instances when the single-page Home unmounts so route
+   pages do not inherit pinned sections or scroll measurements. */
+export function cleanupAnimations() {
+  ScrollTrigger.getAll().forEach(trigger => {
+    try {
+      trigger.kill(true);
+    } catch (_) {
+      trigger.kill();
+    }
   });
 }
 

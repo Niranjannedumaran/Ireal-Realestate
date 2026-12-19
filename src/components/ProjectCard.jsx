@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom';
 import { MapPin, Calendar, MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/config';
 import ProjectVideo from './ProjectVideo';
+import { slugify } from '../utils/slug';
 
 export default function ProjectCard({ project, onDetails }) {
   const { projectStatus, title, location, typeName, approval, image, video, description } = project;
@@ -13,7 +15,7 @@ export default function ProjectCard({ project, onDetails }) {
 
       {/* Media — video if available, else image */}
       <div className="relative h-60 w-full overflow-hidden bg-stone-100 cursor-pointer"
-           onClick={() => !video && onDetails(project)}>
+           onClick={() => !video && onDetails?.(project)}>
 
         {video ? (
           <ProjectVideo
@@ -60,9 +62,13 @@ export default function ProjectCard({ project, onDetails }) {
           <span>{location}</span>
         </div>
 
-        <h3 className="text-lg sm:text-xl font-serif-display text-stone-900 mb-2 group-hover:text-amber-800 transition-colors cursor-pointer break-words"
-            onClick={() => onDetails(project)}>
-          {title}
+        <h3 className="text-lg sm:text-xl font-serif-display text-stone-900 mb-2 break-words">
+          <Link
+            to={`/projects/${slugify(title)}`}
+            className="hover:text-amber-800 transition-colors focus:outline-none focus-visible:underline focus-visible:decoration-amber-600 focus-visible:decoration-2"
+          >
+            {title}
+          </Link>
         </h3>
 
         <p className="text-xs text-stone-500 line-clamp-2 leading-relaxed mb-4 grow">{description}</p>
@@ -76,18 +82,20 @@ export default function ProjectCard({ project, onDetails }) {
 
         {/* Actions */}
         <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
-          <button onClick={() => onDetails(project)}
+          <button type="button" onClick={() => onDetails?.(project)}
                   className="w-full py-2.5 px-1 sm:px-2 rounded-full border border-stone-300 hover:border-stone-900 hover:bg-stone-900 hover:text-white transition-all text-[11px] sm:text-xs font-medium text-stone-800 text-center">
             Details
           </button>
           <a href={waUrl} target="_blank" rel="noopener noreferrer"
+             aria-label={`Schedule a visit for ${title} on WhatsApp`}
              className="w-full py-2.5 px-1 sm:px-2 rounded-full border border-amber-600 bg-amber-50 text-amber-900 hover:bg-amber-100 transition-all text-[11px] sm:text-xs font-semibold text-center flex items-center justify-center gap-1">
-            <Calendar className="w-3.5 h-3.5 shrink-0" />
+            <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Visit</span>
           </a>
           <a href={waUrl} target="_blank" rel="noopener noreferrer"
+             aria-label={`Chat on WhatsApp about ${title}`}
              className="w-full py-2.5 px-1 sm:px-2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all text-[11px] sm:text-xs font-semibold text-center flex items-center justify-center gap-1">
-            <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+            <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Chat</span>
           </a>
         </div>
