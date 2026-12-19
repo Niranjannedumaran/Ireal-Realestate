@@ -72,6 +72,50 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const didInit = useRef(false);
 
+  /* Keep the scroll position across reloads (SPA renders after load, so the
+     browser's native scroll restoration often resets to the top). */
+  useEffect(() => {
+    const KEY = 'svr-scroll-y';
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
+    const saved = Number(sessionStorage.getItem(KEY) || 0);
+    let raf = 0;
+    let restoreTimer;
+    let settleTimer;
+
+    const saveScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        sessionStorage.setItem(KEY, String(window.scrollY));
+      });
+    };
+    window.addEventListener('scroll', saveScroll, { passive: true });
+
+    if (saved > 0 && !window.location.hash) {
+      const restore = () => {
+        const html = document.documentElement;
+        const prev = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        window.scrollTo(0, saved);
+        requestAnimationFrame(() => { html.style.scrollBehavior = prev; });
+      };
+      // Wait for layout + ScrollTrigger pinning, then settle once more.
+      restoreTimer = setTimeout(() => {
+        restore();
+        settleTimer = setTimeout(restore, 250);
+      }, 180);
+    }
+
+    return () => {
+      window.removeEventListener('scroll', saveScroll);
+      cancelAnimationFrame(raf);
+      clearTimeout(restoreTimer);
+      clearTimeout(settleTimer);
+    };
+  }, []);
+
   useEffect(() => {
     if (didInit.current) return;
     didInit.current = true;
