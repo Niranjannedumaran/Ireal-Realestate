@@ -6,8 +6,6 @@ import WhatsAppIcon from './WhatsAppIcon';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
 const desktopNavLinks = [
-  { to: '/',               label: 'Home' },
-  { to: '/projects',       label: 'Projects' },
   { to: '/locations',      label: 'Locations' },
   { to: '/#reviews',       label: 'Reviews' },
   { to: '/#milestones',    label: '15 Years' },
