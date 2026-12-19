@@ -6,14 +6,14 @@ import WhatsAppIcon from './WhatsAppIcon';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
 const desktopNavLinks = [
-  { to: '/',            label: 'Home' },
-  { to: '/projects',    label: 'Projects' },
-  { to: '/locations',   label: 'Locations' },
-  { to: '/#reviews',    label: 'Reviews' },
-  { to: '/#services',   label: 'Services' },
-  { to: '/#about',      label: 'About' },
-  { to: '/#faq',        label: 'FAQ' },
-  { to: '/#contact',    label: 'Contact' },
+  { to: '/locations',       label: 'Locations' },
+  { to: '/#reviews',        label: 'Reviews' },
+  { to: '/#milestones',     label: '15 Years' },
+  { to: '/#emi-calculator', label: 'EMI Calculator' },
+  { to: '/#services',       label: 'Services' },
+  { to: '/#about',          label: 'About' },
+  { to: '/#faq',            label: 'FAQ' },
+  { to: '/#contact',        label: 'Contact' },
 ];
 
 const mobileNavLinks = [
@@ -64,24 +64,24 @@ export default function Navbar({ savedCount = 0 }) {
               aria-label="SVR IREAL CITY – Home"
               className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg p-1">
           <img src="/assets/logo-mark.png" alt="" className="h-10 sm:h-12 w-auto transition-transform group-hover:scale-105" />
-          <div className="hidden sm:block">
+          <div className="hidden sm:block lg:hidden xl:block">
             <span className="block text-xs tracking-widest uppercase font-bold text-stone-900">SVR IREAL CITY</span>
             <span className="block text-[9px] tracking-wider uppercase font-semibold text-stone-500 -mt-0.5">ISO 9001 : 2015</span>
           </div>
         </Link>
 
         {/* ── Desktop Nav (lg and up) ── */}
-        <nav className="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-6 text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider text-stone-700"
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-4 2xl:gap-5 text-[10px] xl:text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider text-stone-700"
              aria-label="Main Navigation">
           {desktopNavLinks.map(l => (
-            <Link key={l.to} to={l.to} className="hover:text-amber-700 transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
+            <Link key={l.to} to={l.to} className="hover:text-amber-700 transition-colors py-1 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
               {l.label}
             </Link>
           ))}
         </nav>
 
         {/* ── Desktop Actions (lg and up) ── */}
-        <div className="hidden lg:flex items-center gap-2 xl:gap-2.5">
+        <div className="hidden lg:flex items-center gap-2">
           <button type="button" aria-label={`Saved projects (${savedCount})`}
                   className="hidden 2xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 hover:border-stone-900 bg-white/80 hover:bg-white text-stone-800 text-xs font-semibold transition-all shadow-sm">
             <Heart className="w-4 h-4 text-rose-500" aria-hidden="true" />
@@ -91,13 +91,13 @@ export default function Navbar({ savedCount = 0 }) {
           {/* WhatsApp button with real icon */}
           <a href={waUrl} target="_blank" rel="noopener noreferrer"
              aria-label={`Chat with ${OWNER_NAME} on WhatsApp`}
-             className="inline-flex items-center gap-2 bg-[#25D366]/10 text-emerald-800 border border-[#25D366]/40 p-2 xl:px-4 xl:py-2 rounded-full text-xs font-bold hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all shadow-sm group">
+             className="inline-flex items-center gap-2 bg-[#25D366]/10 text-emerald-800 border border-[#25D366]/40 px-3 xl:px-4 py-2 rounded-full text-[11px] xl:text-xs font-bold hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all shadow-sm group whitespace-nowrap">
             <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:text-white transition-colors" aria-hidden="true" />
-            <span className="hidden xl:inline">WhatsApp {OWNER_NAME}</span>
+            <span>WhatsApp {OWNER_NAME}</span>
           </a>
 
           <Link to="/projects"
-                className="hidden xl:inline-flex items-center gap-1.5 bg-stone-900 text-white rounded-full px-5 py-2 hover:bg-amber-700 transition-all text-xs font-medium shadow-sm">
+                className="inline-flex items-center gap-1.5 bg-stone-900 text-white rounded-full px-4 xl:px-5 py-2 hover:bg-amber-700 transition-all text-[11px] xl:text-xs font-medium shadow-sm whitespace-nowrap">
             View Projects
           </Link>
         </div>
