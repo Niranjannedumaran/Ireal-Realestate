@@ -70,8 +70,8 @@ export default function Navbar({ savedCount = 0 }) {
           </div>
         </Link>
 
-        {/* ── Desktop Nav (xl and up) ── */}
-        <nav className="hidden xl:flex items-center gap-5 2xl:gap-6 text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider text-stone-700"
+        {/* ── Desktop Nav (lg and up) ── */}
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-6 text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider text-stone-700"
              aria-label="Main Navigation">
           {desktopNavLinks.map(l => (
             <Link key={l.to} to={l.to} className="hover:text-amber-700 transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">
@@ -80,8 +80,8 @@ export default function Navbar({ savedCount = 0 }) {
           ))}
         </nav>
 
-        {/* ── Desktop Actions (xl and up) ── */}
-        <div className="hidden xl:flex items-center gap-2.5">
+        {/* ── Desktop Actions (lg and up) ── */}
+        <div className="hidden lg:flex items-center gap-2 xl:gap-2.5">
           <button type="button" aria-label={`Saved projects (${savedCount})`}
                   className="hidden 2xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 hover:border-stone-900 bg-white/80 hover:bg-white text-stone-800 text-xs font-semibold transition-all shadow-sm">
             <Heart className="w-4 h-4 text-rose-500" aria-hidden="true" />
@@ -90,19 +90,20 @@ export default function Navbar({ savedCount = 0 }) {
 
           {/* WhatsApp button with real icon */}
           <a href={waUrl} target="_blank" rel="noopener noreferrer"
-             className="inline-flex items-center gap-2 bg-[#25D366]/10 text-emerald-800 border border-[#25D366]/40 px-4 py-2 rounded-full text-xs font-bold hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all shadow-sm group">
+             aria-label={`Chat with ${OWNER_NAME} on WhatsApp`}
+             className="inline-flex items-center gap-2 bg-[#25D366]/10 text-emerald-800 border border-[#25D366]/40 p-2 xl:px-4 xl:py-2 rounded-full text-xs font-bold hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all shadow-sm group">
             <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:text-white transition-colors" aria-hidden="true" />
-            <span>WhatsApp {OWNER_NAME}</span>
+            <span className="hidden xl:inline">WhatsApp {OWNER_NAME}</span>
           </a>
 
           <Link to="/projects"
-                className="inline-flex items-center gap-1.5 bg-stone-900 text-white rounded-full px-5 py-2 hover:bg-amber-700 transition-all text-xs font-medium shadow-sm">
+                className="hidden xl:inline-flex items-center gap-1.5 bg-stone-900 text-white rounded-full px-5 py-2 hover:bg-amber-700 transition-all text-xs font-medium shadow-sm">
             View Projects
           </Link>
         </div>
 
-        {/* ── Mobile / Tablet Controls (below xl) ── */}
-        <div className="flex xl:hidden items-center gap-1.5">
+        {/* ── Mobile / Tablet Controls (below lg) ── */}
+        <div className="flex lg:hidden items-center gap-1.5">
           <Link to="/projects"
                 className="hidden sm:inline-flex items-center gap-1.5 bg-stone-900 text-white rounded-full px-4 py-2 hover:bg-amber-700 transition-all text-xs font-medium shadow-sm">
             View Projects
@@ -125,7 +126,7 @@ export default function Navbar({ savedCount = 0 }) {
 
       {/* ── Mobile Drawer ── */}
       {open && (
-        <div className="fixed inset-0 bg-stone-950/60 backdrop-blur-sm z-50 xl:hidden"
+        <div className="fixed inset-0 bg-stone-950/60 backdrop-blur-sm z-50 lg:hidden"
              onClick={() => setOpen(false)}>
           <div
             ref={drawerRef}
