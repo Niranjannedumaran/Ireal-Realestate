@@ -78,6 +78,7 @@ export const PROJECTS = [
     title: 'Paradise Village', location: 'Chennai', typeName: 'Residential Plot',
     approval: 'DTCP Approved',
     image: '/assets/thumb-sankar-nagar.jpg',
+    video: '/videos/svr-intro.mp4',
     gallery: ['/assets/thumb-sankar-nagar.jpg'],
     description: 'Completed residential project with approved layouts and modern amenities.',
     features: ['DTCP Approved', 'Modern Amenities', 'Prime Location'],
