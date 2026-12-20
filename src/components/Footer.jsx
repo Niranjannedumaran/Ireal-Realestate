@@ -32,9 +32,9 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
-              <img src="/assets/logo-mark.png" alt="SVR IREAL CITY" className="h-10 w-auto" />
+              <img src="/assets/logo-mark.png" alt="SVR IREAL CITY" className="h-12 w-auto contrast-[1.08] saturate-[1.08]" />
               <div>
-                <span className="text-xl tracking-tight font-bold text-white">SVR IREAL CITY</span>
+                <span className="text-xl tracking-tight font-extrabold text-white">SVR IREAL CITY</span>
                 <span className="block text-[10px] tracking-widest uppercase font-semibold text-amber-400">ISO 9001:2015 · {CONFIG.experience} Experience</span>
               </div>
             </div>

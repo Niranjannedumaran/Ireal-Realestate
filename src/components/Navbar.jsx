@@ -61,10 +61,10 @@ export default function Navbar() {
         <Link to="/"
               aria-label="SVR IREAL CITY – Home"
               className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg p-1">
-          <img src="/assets/logo-mark.png" alt="" className="h-10 sm:h-12 w-auto transition-transform group-hover:scale-105" />
+          <img src="/assets/logo-mark.png" alt="" className="h-11 sm:h-14 w-auto contrast-[1.08] saturate-[1.08] transition-transform group-hover:scale-105" />
           <div className="hidden sm:block">
-            <span className="block text-xs tracking-widest uppercase font-bold text-stone-900">SVR IREAL CITY</span>
-            <span className="block text-[9px] tracking-wider uppercase font-semibold text-stone-500 -mt-0.5">ISO 9001 : 2015</span>
+            <span className="block text-sm tracking-wider uppercase font-extrabold text-stone-900 leading-tight">SVR IREAL CITY</span>
+            <span className="block text-[10px] tracking-wider uppercase font-semibold text-stone-600 mt-0.5">ISO 9001 : 2015</span>
           </div>
         </Link>
 
@@ -135,8 +135,8 @@ export default function Navbar() {
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-stone-200">
                 <div className="flex items-center gap-2">
-                  <img src="/assets/logo-mark.png" alt="" className="h-8 w-auto" />
-                  <span id="mobile-menu-title" className="font-bold text-sm text-stone-900">SVR IREAL CITY</span>
+                  <img src="/assets/logo-mark.png" alt="" className="h-10 w-auto contrast-[1.08] saturate-[1.08]" />
+                  <span id="mobile-menu-title" className="font-extrabold text-base text-stone-900">SVR IREAL CITY</span>
                 </div>
                 <button type="button" ref={closeBtnRef} onClick={() => setOpen(false)}
                         aria-label="Close navigation menu"
