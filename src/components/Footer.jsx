@@ -14,6 +14,7 @@ const links = [
   { to:'/#about',         label:'About SVR IREAL CITY' },
   { to:'/#faq',           label:'Buyer FAQs' },
   { to:'/#contact',       label:'Contact' },
+  { to:'/enquiry',        label:'Property Enquiry' },
 ];
 
 const completedProjects = [

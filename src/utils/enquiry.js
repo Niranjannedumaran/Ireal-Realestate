@@ -1,0 +1,297 @@
+/**
+ * Enquiry helpers — validation, WhatsApp message builders, email params,
+ * duplicate protection and a local backup of every submission.
+ *
+ * Kept free of React/browser-only imports so the pure helpers can be tested
+ * with plain Node.
+ */
+
+export const PROPERTY_TYPES = [
+  'Residential Plot',
+  'Villa / Independent House',
+  'Apartment / Flat',
+  'Farm Land',
+  'Commercial Plot / Space',
+  'Other',
+];
+
+export const BUDGET_OPTIONS = [
+  'Under ₹20 Lakhs',
+  '₹20 – ₹50 Lakhs',
+  '₹50 Lakhs – ₹1 Crore',
+  '₹1 Crore – ₹2 Crore',
+  'Above ₹2 Crore',
+  'Not decided yet',
+];
+
+export const ENQUIRY_STORAGE_KEY = 'svr_enquiries_v1';
+export const LAST_ENQUIRY_KEY = 'svr_last_enquiry_v1';
+export const DUPLICATE_WINDOW_MS = 2 * 60 * 1000;
+
+/* ── Validation ─────────────────────────────────────────────── */
+
+export function normalizeMobile(value) {
+  const digits = String(value || '').replace(/\D/g, '');
+  let local = digits;
+  if (local.length === 12 && local.startsWith('91')) local = local.slice(2);
+  else if (local.length === 11 && local.startsWith('0')) local = local.slice(1);
+  const valid = /^[6-9]\d{9}$/.test(local);
+  return {
+    valid,
+    local,
+    e164: valid ? `91${local}` : '',
+  };
+}
+
+export function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || '').trim());
+}
+
+export function formatIndianMobile(value) {
+  const { valid, local } = normalizeMobile(value);
+  if (!valid) return String(value || '').trim();
+  return `+91 ${local.slice(0, 5)} ${local.slice(5)}`;
+}
+
+export function validateEnquiry(data) {
+  const errors = {};
+  const fullName = String(data.fullName || '').trim();
+  const email = String(data.email || '').trim();
+  const preferredLocation = String(data.preferredLocation || '').trim();
+  const message = String(data.message || '').trim();
+  const referrerName = String(data.referrerName || '').trim();
+  const referrerMobile = String(data.referrerMobile || '').trim();
+
+  if (!fullName) errors.fullName = 'Please enter your full name.';
+  else if (fullName.length < 2) errors.fullName = 'Name must be at least 2 characters.';
+  else if (fullName.length > 80) errors.fullName = 'Name is too long (max 80 characters).';
+
+  if (!String(data.mobile || '').trim()) errors.mobile = 'Please enter your mobile number.';
+  else if (!normalizeMobile(data.mobile).valid) {
+    errors.mobile = 'Enter a valid 10-digit Indian mobile number (starting with 6–9).';
+  }
+
+  if (!email) errors.email = 'Please enter your email address.';
+  else if (!isValidEmail(email)) errors.email = 'Enter a valid email address.';
+
+  if (!data.propertyType) errors.propertyType = 'Please select a property type.';
+  else if (!PROPERTY_TYPES.includes(data.propertyType)) {
+    errors.propertyType = 'Please select a valid property type.';
+  }
+
+  if (!preferredLocation) errors.preferredLocation = 'Please enter your preferred location.';
+  else if (preferredLocation.length < 2) {
+    errors.preferredLocation = 'Location must be at least 2 characters.';
+  }
+
+  if (!data.budget) errors.budget = 'Please select a budget range.';
+  else if (!BUDGET_OPTIONS.includes(data.budget)) errors.budget = 'Please select a valid budget range.';
+
+  if (!message) errors.message = 'Please tell us what you are looking for.';
+  else if (message.length > 2000) errors.message = 'Message is too long (max 2000 characters).';
+
+  if (referrerName || referrerMobile) {
+    if (!referrerName) errors.referrerName = 'Please add the referrer’s name (or leave both referral fields blank).';
+    else if (referrerName.length < 2) errors.referrerName = 'Referrer name must be at least 2 characters.';
+    if (!referrerMobile) errors.referrerMobile = 'Please add the referrer’s mobile number (or leave both referral fields blank).';
+    else if (!normalizeMobile(referrerMobile).valid) {
+      errors.referrerMobile = 'Enter a valid 10-digit Indian mobile number for the referrer.';
+    }
+  }
+
+  return errors;
+}
+
+/* ── Reference / date helpers ───────────────────────────────── */
+
+export function createEnquiryId(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  const random = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `SVR-${y}${m}${d}-${random}`;
+}
+
+export function formatEnquiryDate(date = new Date()) {
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      timeZone: 'Asia/Kolkata',
+    }).format(date);
+  } catch {
+    return date.toISOString();
+  }
+}
+
+/* ── WhatsApp messages ──────────────────────────────────────── */
+
+export function buildCompanyWhatsAppMessage({ data, enquiryId, submittedAt, companyName }) {
+  const customerMobile = formatIndianMobile(data.mobile);
+  const referrerMobile = data.referrerMobile ? formatIndianMobile(data.referrerMobile) : 'Not provided';
+
+  return [
+    `*${companyName} — New Property Enquiry*`,
+    `Ref: ${enquiryId}`,
+    `Date: ${submittedAt}`,
+    '',
+    '*Customer Details*',
+    `Name: ${data.fullName.trim()}`,
+    `Mobile: ${customerMobile}`,
+    `Email: ${data.email.trim()}`,
+    '',
+    '*Property Requirement*',
+    `Type: ${data.propertyType}`,
+    `Preferred location: ${data.preferredLocation.trim()}`,
+    `Budget: ${data.budget}`,
+    '',
+    '*Enquiry Message*',
+    data.message.trim(),
+    '',
+    '*Referral Details*',
+    `Referrer: ${data.referrerName.trim() || 'Not provided'}`,
+    `Referrer mobile: ${referrerMobile}`,
+    '',
+    'Please contact the customer and arrange a site visit.',
+  ].join('\n');
+}
+
+export function buildCustomerWhatsAppMessage({ data, enquiryId, companyName, companyWhatsAppDisplay, companyEmail }) {
+  const firstName = data.fullName.trim().split(/\s+/)[0] || 'there';
+
+  return [
+    `Hi ${firstName},`,
+    '',
+    `Thank you for your property enquiry with *${companyName}*.`,
+    '',
+    `Your enquiry reference is *${enquiryId}*.`,
+    '',
+    '*Your requirement*',
+    `Property type: ${data.propertyType}`,
+    `Preferred location: ${data.preferredLocation.trim()}`,
+    `Budget: ${data.budget}`,
+    '',
+    'Our team will contact you shortly on this WhatsApp number. Keep this message for your records.',
+    '',
+    companyName,
+    `${companyWhatsAppDisplay} · ${companyEmail}`,
+  ].join('\n');
+}
+
+export function whatsappUrl(numberE164, message) {
+  return `https://wa.me/${String(numberE164 || '').replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+}
+
+/* ── Email params (escaped for safe HTML) ───────────────────── */
+
+export function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function buildEmailParams({ data, enquiryId, submittedAt, company }) {
+  const customerMobile = formatIndianMobile(data.mobile);
+  const referrerMobile = data.referrerMobile ? formatIndianMobile(data.referrerMobile) : '';
+
+  return {
+    enquiry_id: escapeHtml(enquiryId),
+    submitted_at: escapeHtml(submittedAt),
+    company_name: escapeHtml(company.name),
+    company_email: escapeHtml(company.email),
+    company_whatsapp_display: escapeHtml(company.whatsappDisplay),
+    company_whatsapp_url: company.whatsappUrl,
+    customer_name: escapeHtml(data.fullName.trim()),
+    customer_first_name: escapeHtml(data.fullName.trim().split(/\s+/)[0] || ''),
+    customer_mobile: escapeHtml(customerMobile),
+    customer_mobile_raw: escapeHtml(normalizeMobile(data.mobile).local),
+    customer_email: escapeHtml(data.email.trim()),
+    property_type: escapeHtml(data.propertyType),
+    preferred_location: escapeHtml(data.preferredLocation.trim()),
+    budget: escapeHtml(data.budget),
+    message: escapeHtml(data.message.trim()),
+    message_html: escapeHtml(data.message.trim()).replace(/\n/g, '<br />'),
+    referral_name: escapeHtml(data.referrerName.trim() || '—'),
+    referral_mobile: escapeHtml(referrerMobile || '—'),
+    has_referral: Boolean(data.referrerName.trim() || data.referrerMobile.trim()) ? 'Yes' : 'No',
+  };
+}
+
+/* ── Duplicate protection ───────────────────────────────────── */
+
+export function fingerprintEnquiry(data) {
+  return JSON.stringify([
+    String(data.fullName || '').trim().toLowerCase(),
+    normalizeMobile(data.mobile).local,
+    String(data.email || '').trim().toLowerCase(),
+    data.propertyType,
+    String(data.preferredLocation || '').trim().toLowerCase(),
+    data.budget,
+    String(data.message || '').trim().toLowerCase(),
+    String(data.referrerName || '').trim().toLowerCase(),
+    normalizeMobile(data.referrerMobile).local,
+  ]);
+}
+
+export function findRecentDuplicate(data, windowMs = DUPLICATE_WINDOW_MS) {
+  try {
+    const raw = sessionStorage.getItem(LAST_ENQUIRY_KEY);
+    if (!raw) return null;
+    const last = JSON.parse(raw);
+    if (!last || !last.at || !last.fingerprint) return null;
+    if (Date.now() - last.at > windowMs) return null;
+    if (last.fingerprint !== fingerprintEnquiry(data)) return null;
+    return last;
+  } catch {
+    return null;
+  }
+}
+
+export function rememberSubmission(data, enquiryId) {
+  try {
+    sessionStorage.setItem(LAST_ENQUIRY_KEY, JSON.stringify({
+      fingerprint: fingerprintEnquiry(data),
+      at: Date.now(),
+      id: enquiryId,
+    }));
+  } catch {
+    /* sessionStorage can be unavailable in private mode — submission still works */
+  }
+}
+
+/* ── Local backup (so an enquiry is never lost) ─────────────── */
+
+export function getStoredEnquiries() {
+  try {
+    const raw = localStorage.getItem(ENQUIRY_STORAGE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveEnquiry(record) {
+  try {
+    const list = getStoredEnquiries();
+    list.unshift(record);
+    localStorage.setItem(ENQUIRY_STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+  } catch {
+    /* storage full/blocked — the current submission still continues */
+  }
+}
+
+export function updateStoredEnquiry(id, patch) {
+  try {
+    const list = getStoredEnquiries();
+    const index = list.findIndex(item => item.id === id);
+    if (index === -1) return;
+    list[index] = { ...list[index], ...patch };
+    localStorage.setItem(ENQUIRY_STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    /* ignore storage errors */
+  }
+}

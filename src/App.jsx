@@ -6,6 +6,7 @@ import ProjectPage from './pages/ProjectPage';
 import LocationsPage from './pages/LocationsPage';
 import LocationPage from './pages/LocationPage';
 import NotFoundPage from './pages/NotFoundPage';
+import EnquiryPage from './pages/EnquiryPage';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/projects/:slug" element={<ProjectPage />} />
         <Route path="/locations" element={<LocationsPage />} />
         <Route path="/locations/:slug" element={<LocationPage />} />
+        <Route path="/enquiry" element={<EnquiryPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Property Enquiry Has Been Received</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#f5f5f4;font-family:Arial,Helvetica,sans-serif;color:#292524;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f5f4;padding:24px 12px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background-color:#ffffff;border:1px solid #e7e5e4;border-radius:16px;overflow:hidden;">
+            <!-- Header -->
+            <tr>
+              <td style="background-color:#1c1917;padding:24px 28px;">
+                <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#fbbf24;font-weight:bold;">SVR IREAL CITY</div>
+                <div style="font-size:22px;line-height:1.3;color:#ffffff;font-weight:bold;margin-top:6px;">Your Property Enquiry Has Been Received</div>
+                <div style="font-size:12px;color:#d6d3d1;margin-top:6px;">Ref: {{enquiry_id}} &nbsp;·&nbsp; {{submitted_at}}</div>
+              </td>
+            </tr>
+
+            <!-- Intro -->
+            <tr>
+              <td style="padding:24px 28px 8px 28px;">
+                <p style="margin:0 0 10px 0;font-size:15px;line-height:1.65;color:#44403c;">Dear {{customer_first_name}},</p>
+                <p style="margin:0;font-size:15px;line-height:1.65;color:#44403c;">
+                  Thank you for your property enquiry with <strong>{{company_name}}</strong>. We have received your details and our team will contact you shortly to understand your requirement and help you with the next steps.
+                </p>
+              </td>
+            </tr>
+
+            <!-- Summary -->
+            <tr>
+              <td style="padding:16px 28px 0 28px;">
+                <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#b45309;font-weight:bold;margin-bottom:8px;">Summary of Your Enquiry</div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#fafaf9;border:1px solid #e7e5e4;border-radius:12px;">
+                  <tr>
+                    <td style="padding:12px 16px;font-size:13px;color:#78716c;width:38%;">Property Type</td>
+                    <td style="padding:12px 16px;font-size:14px;color:#1c1917;">{{property_type}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px 16px;font-size:13px;color:#78716c;border-top:1px solid #e7e5e4;">Preferred Location</td>
+                    <td style="padding:12px 16px;font-size:14px;color:#1c1917;border-top:1px solid #e7e5e4;">{{preferred_location}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px 16px;font-size:13px;color:#78716c;border-top:1px solid #e7e5e4;">Budget</td>
+                    <td style="padding:12px 16px;font-size:14px;color:#1c1917;border-top:1px solid #e7e5e4;">{{budget}}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px 16px;font-size:13px;color:#78716c;border-top:1px solid #e7e5e4;">Referral</td>
+                    <td style="padding:12px 16px;font-size:14px;color:#1c1917;border-top:1px solid #e7e5e4;">{{has_referral}}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Message -->
+            <tr>
+              <td style="padding:20px 28px 0 28px;">
+                <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#b45309;font-weight:bold;margin-bottom:8px;">Your Message</div>
+                <div style="background-color:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.65;color:#292524;">
+                  {{message_html}}
+                </div>
+              </td>
+            </tr>
+
+            <!-- Next steps -->
+            <tr>
+              <td style="padding:20px 28px 0 28px;">
+                <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#b45309;font-weight:bold;margin-bottom:8px;">What Happens Next</div>
+                <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.75;color:#44403c;">
+                  <li>Our team reviews your requirement and contacts you on {{customer_mobile}}.</li>
+                  <li>We share suitable projects, layouts and pricing details.</li>
+                  <li>If you wish, we arrange a site visit at your convenience.</li>
+                </ol>
+              </td>
+            </tr>
+
+            <!-- Contact CTA -->
+            <tr>
+              <td style="padding:22px 28px 8px 28px;">
+                <a href="{{company_whatsapp_url}}" style="display:inline-block;background-color:#25D366;color:#ffffff;text-decoration:none;font-size:13px;font-weight:bold;padding:13px 20px;border-radius:10px;">Chat with us on WhatsApp</a>
+                <p style="margin:10px 0 0 0;font-size:12px;line-height:1.6;color:#78716c;">
+                  WhatsApp messages are not sent automatically. The button opens a chat with our team; press Send in WhatsApp to reach us.
+                </p>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="padding:20px 28px 26px 28px;border-top:1px solid #f5f5f4;">
+                <p style="margin:0;font-size:12px;line-height:1.65;color:#78716c;">
+                  <strong style="color:#292524;">{{company_name}}</strong><br />
+                  WhatsApp / Call: {{company_whatsapp_display}}<br />
+                  Email: <a href="mailto:{{company_email}}" style="color:#b45309;text-decoration:none;">{{company_email}}</a>
+                </p>
+                <p style="margin:10px 0 0 0;font-size:11px;line-height:1.6;color:#a8a29e;">
+                  You received this email because you submitted an enquiry on svrirealcity.com. If you did not submit this enquiry, please ignore this message.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
