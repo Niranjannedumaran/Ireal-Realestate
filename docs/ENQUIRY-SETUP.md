@@ -12,7 +12,7 @@ The existing "Send a Direct Inquiry" form in the **Contact** section is now a fu
 
 1. Visitor fills the form once (customer, property and optional referral details).
 2. Visitor presses **Submit Enquiry**.
-3. All fields are validated in the browser (required fields, email format, mobile number checked against the selected country code, referral pair validation).
+3. All fields are validated in the browser (required fields except the optional referral pair, strict email format, mobile fields accept digits only — exactly 10 digits for India starting 6–9, 6–15 digits for other country codes, referral pair validation).
 4. The enquiry is saved to browser storage first, so it is **never lost** if email fails.
 5. A WhatsApp tab to the company opens instantly with a professionally formatted enquiry message.
 6. Two emails are sent through EmailJS in parallel:
@@ -206,9 +206,9 @@ Open `http://localhost:5173/#contact` (or the preview URL `/#contact`) and also 
 
 ### Check 1 — Validation
 
-1. Press **Submit Enquiry** with everything empty → an error summary appears, all required fields are highlighted with messages, and focus moves to the first invalid field.
-2. Enter `abc` as email → "Enter a valid email address."
-3. With country code `+91`, enter `12345` as mobile → Indian mobile error. Try `5876543210` (starts with 5) → rejected. `9876543210`, `+91 98765 43210` and `098765 43210` → accepted. Switch the dropdown to another country code (e.g. `+971`, `+44`) → validation, WhatsApp confirmation number and email mobile use that country code.
+1. Press **Submit Enquiry** with everything empty → an error summary appears, all required fields are highlighted with messages, and focus moves to the first invalid field. Every field is required except the two referral fields.
+2. Enter `abc`, `a@b`, `a@b.c`, `a@b.123` or `a..b@x.com` as email → "Enter a valid email address." A proper address like `ramesh.kumar@gmail.com` is accepted.
+3. Mobile fields accept **digits only** (letters and symbols are ignored as you type). With country code `+91`, the field stops at **10 digits**: `12345`, `98765` or `5876543210` (starts with 5) → rejected; `9876543210` → accepted. Switch the dropdown to another country code (e.g. `+971`, `+44`) → up to 15 digits, and the WhatsApp confirmation number, email mobile and Call link use that country code. Switching back to `+91` trims the field to 10 digits.
 4. Enter only a referrer name (no referrer mobile) or only a referrer mobile → the missing pair is flagged. Leave both blank → allowed.
 5. Fix everything → errors disappear as you type / leave fields.
 

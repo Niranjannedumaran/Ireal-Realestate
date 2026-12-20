@@ -102,8 +102,26 @@ export default function EnquiryForm({ title, subtitle, initialValues, className 
   }
 
   function handleChange(event) {
-    const { name, value } = event.target;
+    const { name } = event.target;
+    let { value } = event.target;
+
+    // Mobile fields accept digits only, capped to the selected country's length.
+    if (name === 'mobile' || name === 'referrerMobile') {
+      const country = name === 'mobile' ? values.mobileCountry : values.referrerCountry;
+      const maxDigits = country === '+91' ? 10 : 15;
+      value = value.replace(/\D/g, '').slice(0, maxDigits);
+    }
+
     const next = { ...values, [name]: value };
+
+    // Switching a country code back to India keeps at most 10 digits.
+    if (name === 'mobileCountry' && value === '+91') {
+      next.mobile = next.mobile.replace(/\D/g, '').slice(0, 10);
+    }
+    if (name === 'referrerCountry' && value === '+91') {
+      next.referrerMobile = next.referrerMobile.replace(/\D/g, '').slice(0, 10);
+    }
+
     setValues(next);
     if (errors[name] || errors.mobile || errors.mobileCountry || errors.referrerName || errors.referrerMobile || errors.referrerCountry) {
       const nextErrors = validateEnquiry(next);
@@ -522,9 +540,10 @@ export default function EnquiryForm({ title, subtitle, initialValues, className 
                   type="tel"
                   required
                   inputMode="numeric"
+                  pattern="[0-9]*"
                   autoComplete="tel-national"
-                  placeholder={values.mobileCountry === '+91' ? '98765 43210' : 'Mobile number'}
-                  maxLength={16}
+                  placeholder={values.mobileCountry === '+91' ? '10-digit number' : 'Mobile number'}
+                  maxLength={values.mobileCountry === '+91' ? 10 : 15}
                   className={`${inputBase} ${errors.mobile ? inputBad : inputOk} min-w-0 flex-1 px-3`}
                 />
               </div>
@@ -653,9 +672,10 @@ export default function EnquiryForm({ title, subtitle, initialValues, className 
                   {...fieldProps('referrerMobile')}
                   type="tel"
                   inputMode="numeric"
+                  pattern="[0-9]*"
                   autoComplete="off"
-                  placeholder={values.referrerCountry === '+91' ? '98765 43210' : 'Mobile number'}
-                  maxLength={16}
+                  placeholder={values.referrerCountry === '+91' ? '10-digit number' : 'Mobile number'}
+                  maxLength={values.referrerCountry === '+91' ? 10 : 15}
                   className={`${inputBase} ${errors.referrerMobile ? inputBad : inputOk} min-w-0 flex-1 px-3`}
                 />
               </div>

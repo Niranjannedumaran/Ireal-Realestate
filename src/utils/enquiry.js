@@ -79,8 +79,19 @@ export function normalizeMobile(value, countryCode = DEFAULT_COUNTRY_CODE) {
 export function isValidEmail(value) {
   const email = String(value || '').trim();
   if (email.length < 6 || email.length > 120) return false;
-  if (email.includes('..')) return false;
-  return /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(email);
+  if (/\s/.test(email)) return false;
+  const at = email.indexOf('@');
+  if (at <= 0 || at !== email.lastIndexOf('@')) return false;
+  const local = email.slice(0, at);
+  const domain = email.slice(at + 1);
+  if (!local || local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false;
+  if (!domain || domain.length > 253 || domain.includes('..')) return false;
+  const labels = domain.split('.');
+  if (labels.length < 2) return false;
+  if (!labels.every(label => /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label))) return false;
+  // Top-level domain must be letters only (e.g. .com, .in), at least 2 characters.
+  return /^[A-Za-z]{2,}$/.test(labels[labels.length - 1]);
 }
 
 export function formatMobile(value, countryCode = DEFAULT_COUNTRY_CODE) {
@@ -90,15 +101,22 @@ export function formatMobile(value, countryCode = DEFAULT_COUNTRY_CODE) {
   return `${cc} ${local}`;
 }
 
+function isValidMobileForCountry(rawValue, countryCode) {
+  const raw = String(rawValue || '').trim();
+  if (!/^\d+$/.test(raw)) return false; // digits only — no letters, spaces or +
+  if (countryCode === '+91') return /^[6-9]\d{9}$/.test(raw); // exactly 10 Indian digits
+  return /^\d{6,15}$/.test(raw);
+}
+
 function mobileErrorMessage(countryCode, isReferrer) {
   if (countryCode === '+91') {
     return isReferrer
-      ? 'Enter a valid 10-digit Indian mobile number for the referrer (starting with 6–9).'
-      : 'Enter a valid 10-digit Indian mobile number (starting with 6–9).';
+      ? 'Enter a valid 10-digit Indian mobile number for the referrer (digits only, starting with 6–9).'
+      : 'Enter a valid 10-digit Indian mobile number (digits only, starting with 6–9).';
   }
   return isReferrer
-    ? 'Enter a valid mobile number for the referrer (6–15 digits).'
-    : 'Enter a valid mobile number (6–15 digits).';
+    ? 'Enter a valid mobile number for the referrer (digits only, 6–15 digits).'
+    : 'Enter a valid mobile number (digits only, 6–15 digits).';
 }
 
 export function validateEnquiry(data) {
@@ -121,7 +139,7 @@ export function validateEnquiry(data) {
   }
 
   if (!String(data.mobile || '').trim()) errors.mobile = 'Please enter your mobile number.';
-  else if (!normalizeMobile(data.mobile, mobileCountry).valid) {
+  else if (!isValidMobileForCountry(data.mobile, mobileCountry)) {
     errors.mobile = mobileErrorMessage(mobileCountry, false);
   }
 
@@ -151,7 +169,7 @@ export function validateEnquiry(data) {
       errors.referrerCountry = 'Please select a valid country code for the referrer.';
     }
     if (!referrerMobile) errors.referrerMobile = 'Please add the referrer’s mobile number (or leave both referral fields blank).';
-    else if (!normalizeMobile(referrerMobile, referrerCountry).valid) {
+    else if (!isValidMobileForCountry(referrerMobile, referrerCountry)) {
       errors.referrerMobile = mobileErrorMessage(referrerCountry, true);
     }
   }

@@ -5,6 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import EnquiryForm from '../components/EnquiryForm';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { CONFIG, getWhatsAppUrl, OWNER_NAME } from '../data/config';
+import { normalizeMobile } from '../utils/enquiry';
 
 const description =
   'Submit a property enquiry with SVR IREAL CITY — share your requirement, add a referral, and receive email confirmation plus a ready-to-send WhatsApp message.';
@@ -23,7 +24,12 @@ export default function EnquiryPage() {
   const refName = (searchParams.get('ref') || searchParams.get('referrer') || '').trim();
   const refMobile = (searchParams.get('refMobile') || searchParams.get('refPhone') || '').trim();
   if (refName) initialValues.referrerName = refName;
-  if (refMobile) initialValues.referrerMobile = refMobile;
+  if (refMobile) {
+    const parsed = normalizeMobile(refMobile, '+91');
+    initialValues.referrerMobile = parsed.valid
+      ? parsed.local
+      : refMobile.replace(/\D/g, '').slice(0, 10);
+  }
 
   return (
     <>
