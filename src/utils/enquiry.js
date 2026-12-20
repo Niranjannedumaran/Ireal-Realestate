@@ -28,29 +28,77 @@ export const ENQUIRY_STORAGE_KEY = 'svr_enquiries_v1';
 export const LAST_ENQUIRY_KEY = 'svr_last_enquiry_v1';
 export const DUPLICATE_WINDOW_MS = 2 * 60 * 1000;
 
+/** Country dialling codes shown in the mobile number dropdown. */
+export const COUNTRY_CODES = [
+  { code: '+91', label: 'India' },
+  { code: '+971', label: 'UAE' },
+  { code: '+966', label: 'Saudi Arabia' },
+  { code: '+974', label: 'Qatar' },
+  { code: '+965', label: 'Kuwait' },
+  { code: '+973', label: 'Bahrain' },
+  { code: '+968', label: 'Oman' },
+  { code: '+65', label: 'Singapore' },
+  { code: '+60', label: 'Malaysia' },
+  { code: '+94', label: 'Sri Lanka' },
+  { code: '+880', label: 'Bangladesh' },
+  { code: '+977', label: 'Nepal' },
+  { code: '+44', label: 'UK' },
+  { code: '+1', label: 'USA / Canada' },
+  { code: '+61', label: 'Australia' },
+];
+
+export const DEFAULT_COUNTRY_CODE = '+91';
+
+export function isKnownCountryCode(code) {
+  return COUNTRY_CODES.some(country => country.code === code);
+}
+
 /* ── Validation ─────────────────────────────────────────────── */
 
-export function normalizeMobile(value) {
-  const digits = String(value || '').replace(/\D/g, '');
-  let local = digits;
-  if (local.length === 12 && local.startsWith('91')) local = local.slice(2);
-  else if (local.length === 11 && local.startsWith('0')) local = local.slice(1);
-  const valid = /^[6-9]\d{9}$/.test(local);
-  return {
-    valid,
-    local,
-    e164: valid ? `91${local}` : '',
-  };
+export function normalizeMobile(value, countryCode = DEFAULT_COUNTRY_CODE) {
+  const cc = isKnownCountryCode(countryCode) ? countryCode : DEFAULT_COUNTRY_CODE;
+  const ccDigits = cc.replace(/\D/g, '');
+  let local = String(value || '').replace(/\D/g, '');
+
+  if (cc === '+91') {
+    if (local.length === 12 && local.startsWith('91')) local = local.slice(2);
+    else if (local.length === 11 && local.startsWith('0')) local = local.slice(1);
+    const valid = /^[6-9]\d{9}$/.test(local);
+    return { valid, local, e164: valid ? `91${local}` : '', countryCode: cc };
+  }
+
+  // Other countries: tolerate a typed country code or leading trunk zero.
+  if (local.startsWith(ccDigits) && local.length > ccDigits.length + 5) {
+    local = local.slice(ccDigits.length);
+  }
+  local = local.replace(/^0+/, '');
+  const valid = /^\d{6,15}$/.test(local);
+  return { valid, local, e164: valid ? `${ccDigits}${local}` : '', countryCode: cc };
 }
 
 export function isValidEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || '').trim());
+  const email = String(value || '').trim();
+  if (email.length < 6 || email.length > 120) return false;
+  if (email.includes('..')) return false;
+  return /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(email);
 }
 
-export function formatIndianMobile(value) {
-  const { valid, local } = normalizeMobile(value);
+export function formatMobile(value, countryCode = DEFAULT_COUNTRY_CODE) {
+  const { valid, local, countryCode: cc } = normalizeMobile(value, countryCode);
   if (!valid) return String(value || '').trim();
-  return `+91 ${local.slice(0, 5)} ${local.slice(5)}`;
+  if (cc === '+91') return `+91 ${local.slice(0, 5)} ${local.slice(5)}`;
+  return `${cc} ${local}`;
+}
+
+function mobileErrorMessage(countryCode, isReferrer) {
+  if (countryCode === '+91') {
+    return isReferrer
+      ? 'Enter a valid 10-digit Indian mobile number for the referrer (starting with 6–9).'
+      : 'Enter a valid 10-digit Indian mobile number (starting with 6–9).';
+  }
+  return isReferrer
+    ? 'Enter a valid mobile number for the referrer (6–15 digits).'
+    : 'Enter a valid mobile number (6–15 digits).';
 }
 
 export function validateEnquiry(data) {
@@ -61,14 +109,20 @@ export function validateEnquiry(data) {
   const message = String(data.message || '').trim();
   const referrerName = String(data.referrerName || '').trim();
   const referrerMobile = String(data.referrerMobile || '').trim();
+  const mobileCountry = data.mobileCountry || DEFAULT_COUNTRY_CODE;
+  const referrerCountry = data.referrerCountry || DEFAULT_COUNTRY_CODE;
 
   if (!fullName) errors.fullName = 'Please enter your full name.';
   else if (fullName.length < 2) errors.fullName = 'Name must be at least 2 characters.';
   else if (fullName.length > 80) errors.fullName = 'Name is too long (max 80 characters).';
 
+  if (!isKnownCountryCode(mobileCountry)) {
+    errors.mobileCountry = 'Please select a valid country code.';
+  }
+
   if (!String(data.mobile || '').trim()) errors.mobile = 'Please enter your mobile number.';
-  else if (!normalizeMobile(data.mobile).valid) {
-    errors.mobile = 'Enter a valid 10-digit Indian mobile number (starting with 6–9).';
+  else if (!normalizeMobile(data.mobile, mobileCountry).valid) {
+    errors.mobile = mobileErrorMessage(mobileCountry, false);
   }
 
   if (!email) errors.email = 'Please enter your email address.';
@@ -93,9 +147,12 @@ export function validateEnquiry(data) {
   if (referrerName || referrerMobile) {
     if (!referrerName) errors.referrerName = 'Please add the referrer’s name (or leave both referral fields blank).';
     else if (referrerName.length < 2) errors.referrerName = 'Referrer name must be at least 2 characters.';
+    if (!isKnownCountryCode(referrerCountry)) {
+      errors.referrerCountry = 'Please select a valid country code for the referrer.';
+    }
     if (!referrerMobile) errors.referrerMobile = 'Please add the referrer’s mobile number (or leave both referral fields blank).';
-    else if (!normalizeMobile(referrerMobile).valid) {
-      errors.referrerMobile = 'Enter a valid 10-digit Indian mobile number for the referrer.';
+    else if (!normalizeMobile(referrerMobile, referrerCountry).valid) {
+      errors.referrerMobile = mobileErrorMessage(referrerCountry, true);
     }
   }
 
@@ -127,8 +184,10 @@ export function formatEnquiryDate(date = new Date()) {
 /* ── WhatsApp messages ──────────────────────────────────────── */
 
 export function buildCompanyWhatsAppMessage({ data, enquiryId, submittedAt, companyName }) {
-  const customerMobile = formatIndianMobile(data.mobile);
-  const referrerMobile = data.referrerMobile ? formatIndianMobile(data.referrerMobile) : 'Not provided';
+  const customerMobile = formatMobile(data.mobile, data.mobileCountry);
+  const referrerMobile = data.referrerMobile
+    ? formatMobile(data.referrerMobile, data.referrerCountry)
+    : 'Not provided';
 
   return [
     `*${companyName} — New Property Enquiry*`,
@@ -194,8 +253,14 @@ export function escapeHtml(value) {
 }
 
 export function buildEmailParams({ data, enquiryId, submittedAt, company }) {
-  const customerMobile = formatIndianMobile(data.mobile);
-  const referrerMobile = data.referrerMobile ? formatIndianMobile(data.referrerMobile) : '';
+  const customerNormalized = normalizeMobile(data.mobile, data.mobileCountry);
+  const customerMobile = formatMobile(data.mobile, data.mobileCountry);
+  const referrerNormalized = data.referrerMobile
+    ? normalizeMobile(data.referrerMobile, data.referrerCountry)
+    : { e164: '', local: '' };
+  const referrerMobile = data.referrerMobile
+    ? formatMobile(data.referrerMobile, data.referrerCountry)
+    : '';
 
   return {
     enquiry_id: escapeHtml(enquiryId),
@@ -207,7 +272,9 @@ export function buildEmailParams({ data, enquiryId, submittedAt, company }) {
     customer_name: escapeHtml(data.fullName.trim()),
     customer_first_name: escapeHtml(data.fullName.trim().split(/\s+/)[0] || ''),
     customer_mobile: escapeHtml(customerMobile),
-    customer_mobile_raw: escapeHtml(normalizeMobile(data.mobile).local),
+    customer_mobile_raw: escapeHtml(customerNormalized.local),
+    customer_mobile_e164: escapeHtml(customerNormalized.e164),
+    customer_country_code: escapeHtml(data.mobileCountry || DEFAULT_COUNTRY_CODE),
     customer_email: escapeHtml(data.email.trim()),
     property_type: escapeHtml(data.propertyType),
     preferred_location: escapeHtml(data.preferredLocation.trim()),
@@ -216,6 +283,7 @@ export function buildEmailParams({ data, enquiryId, submittedAt, company }) {
     message_html: escapeHtml(data.message.trim()).replace(/\n/g, '<br />'),
     referral_name: escapeHtml(data.referrerName.trim() || '—'),
     referral_mobile: escapeHtml(referrerMobile || '—'),
+    referral_mobile_e164: escapeHtml(referrerNormalized.e164 || ''),
     has_referral: Boolean(data.referrerName.trim() || data.referrerMobile.trim()) ? 'Yes' : 'No',
   };
 }
@@ -225,14 +293,14 @@ export function buildEmailParams({ data, enquiryId, submittedAt, company }) {
 export function fingerprintEnquiry(data) {
   return JSON.stringify([
     String(data.fullName || '').trim().toLowerCase(),
-    normalizeMobile(data.mobile).local,
+    normalizeMobile(data.mobile, data.mobileCountry).e164,
     String(data.email || '').trim().toLowerCase(),
     data.propertyType,
     String(data.preferredLocation || '').trim().toLowerCase(),
     data.budget,
     String(data.message || '').trim().toLowerCase(),
     String(data.referrerName || '').trim().toLowerCase(),
-    normalizeMobile(data.referrerMobile).local,
+    normalizeMobile(data.referrerMobile, data.referrerCountry).e164,
   ]);
 }
 

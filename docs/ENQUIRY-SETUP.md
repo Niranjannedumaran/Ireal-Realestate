@@ -12,7 +12,7 @@ The existing "Send a Direct Inquiry" form in the **Contact** section is now a fu
 
 1. Visitor fills the form once (customer, property and optional referral details).
 2. Visitor presses **Submit Enquiry**.
-3. All fields are validated in the browser (required fields, email format, 10-digit Indian mobile starting 6–9, referral pair validation).
+3. All fields are validated in the browser (required fields, email format, mobile number checked against the selected country code, referral pair validation).
 4. The enquiry is saved to browser storage first, so it is **never lost** if email fails.
 5. A WhatsApp tab to the company opens instantly with a professionally formatted enquiry message.
 6. Two emails are sent through EmailJS in parallel:
@@ -27,7 +27,7 @@ The existing "Send a Direct Inquiry" form in the **Contact** section is now a fu
 
 | File | Purpose |
 |---|---|
-| `src/utils/enquiry.js` | Pure helpers: validation, Indian mobile normalisation/formatting, enquiry ID + date, WhatsApp message builders, EmailJS parameter builder with HTML escaping, duplicate detection, localStorage backup. |
+| `src/utils/enquiry.js` | Pure helpers: validation, mobile normalisation/formatting with country codes, enquiry ID + date, WhatsApp message builders, EmailJS parameter builder with HTML escaping, duplicate detection, localStorage backup. |
 | `src/data/enquiryConfig.js` | Reads `VITE_*` environment variables and reports which email channels are configured. Company email falls back to `CONFIG.businessEmail`. |
 | `src/services/email.js` | EmailJS wrapper (`sendCompanyNotification`, `sendCustomerConfirmation`) using only the public key. Never blocks the form: every send resolves to `{ ok, skipped, error }`. |
 | `src/components/EnquiryForm.jsx` | The complete accessible form, loading state, error summary, per-field errors, duplicate guard, success/status panel, retry button, "Submit another enquiry". |
@@ -129,8 +129,10 @@ The site sends these variables to both templates. Every one of them is already a
 | `company_whatsapp_url` | `https://wa.me/919342044778?text=...` | Opens WhatsApp chat with the company. |
 | `customer_name` | `Ramesh Kumar` | |
 | `customer_first_name` | `Ramesh` | |
-| `customer_mobile` | `+91 98765 43210` | |
-| `customer_mobile_raw` | `9876543210` | 10-digit local number (used in `tel:` link). |
+| `customer_mobile` | `+91 98765 43210` | Formatted with the selected country code (`+91`, `+971`, `+44`, …). |
+| `customer_mobile_raw` | `9876543210` | Local digits without country code. |
+| `customer_mobile_e164` | `919876543210` | Country code + local digits, no `+` (used in `tel:+{{customer_mobile_e164}}`). |
+| `customer_country_code` | `+91` | Selected dialling code. |
 | `customer_email` | `ramesh@example.com` | |
 | `property_type` | `Residential Plot` | One of the dropdown values. |
 | `preferred_location` | `Chrompet` | |
@@ -139,6 +141,7 @@ The site sends these variables to both templates. Every one of them is already a
 | `message_html` | message with `<br />` line breaks | Safe HTML, use in the body. |
 | `referral_name` | `Suresh R.` or `—` | |
 | `referral_mobile` | `+91 98765 43210` or `—` | |
+| `referral_mobile_e164` | `919876543210` or empty | For `tel:` / WhatsApp links. |
 | `has_referral` | `Yes` or `No` | |
 
 ### Step F — Add the credentials to the website
@@ -205,7 +208,7 @@ Open `http://localhost:5173/#contact` (or the preview URL `/#contact`) and also 
 
 1. Press **Submit Enquiry** with everything empty → an error summary appears, all required fields are highlighted with messages, and focus moves to the first invalid field.
 2. Enter `abc` as email → "Enter a valid email address."
-3. Enter `12345` as mobile → Indian mobile error. Try `5876543210` (starts with 5) → rejected. `9876543210`, `+91 98765 43210` and `098765 43210` → accepted.
+3. With country code `+91`, enter `12345` as mobile → Indian mobile error. Try `5876543210` (starts with 5) → rejected. `9876543210`, `+91 98765 43210` and `098765 43210` → accepted. Switch the dropdown to another country code (e.g. `+971`, `+44`) → validation, WhatsApp confirmation number and email mobile use that country code.
 4. Enter only a referrer name (no referrer mobile) or only a referrer mobile → the missing pair is flagged. Leave both blank → allowed.
 5. Fix everything → errors disappear as you type / leave fields.
 

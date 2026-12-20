@@ -5,9 +5,9 @@ import {
 import { CONFIG, OWNER_NAME } from '../data/config';
 import { ENQUIRY_CONFIG, getEmailChannelStatus } from '../data/enquiryConfig';
 import {
-  BUDGET_OPTIONS, PROPERTY_TYPES,
+  BUDGET_OPTIONS, COUNTRY_CODES, DEFAULT_COUNTRY_CODE, PROPERTY_TYPES,
   buildCompanyWhatsAppMessage, buildCustomerWhatsAppMessage, buildEmailParams,
-  createEnquiryId, findRecentDuplicate, formatEnquiryDate, formatIndianMobile,
+  createEnquiryId, findRecentDuplicate, formatEnquiryDate, formatMobile,
   normalizeMobile, rememberSubmission, saveEnquiry, updateStoredEnquiry,
   validateEnquiry, whatsappUrl,
 } from '../utils/enquiry';
@@ -15,12 +15,13 @@ import { sendCompanyNotification, sendCustomerConfirmation } from '../services/e
 import WhatsAppIcon from './WhatsAppIcon';
 
 const FIELD_ORDER = [
-  'fullName', 'mobile', 'email', 'propertyType', 'preferredLocation',
-  'budget', 'message', 'referrerName', 'referrerMobile',
+  'fullName', 'mobileCountry', 'mobile', 'email', 'propertyType', 'preferredLocation',
+  'budget', 'message', 'referrerName', 'referrerCountry', 'referrerMobile',
 ];
 
 const EMPTY_VALUES = {
   fullName: '',
+  mobileCountry: DEFAULT_COUNTRY_CODE,
   mobile: '',
   email: '',
   propertyType: '',
@@ -28,6 +29,7 @@ const EMPTY_VALUES = {
   budget: '',
   message: '',
   referrerName: '',
+  referrerCountry: DEFAULT_COUNTRY_CODE,
   referrerMobile: '',
 };
 
@@ -103,12 +105,16 @@ export default function EnquiryForm({ title, subtitle, initialValues, className 
     const { name, value } = event.target;
     const next = { ...values, [name]: value };
     setValues(next);
-    if (errors[name] || errors.referrerName || errors.referrerMobile) {
+    if (errors[name] || errors.mobile || errors.mobileCountry || errors.referrerName || errors.referrerMobile || errors.referrerCountry) {
       const nextErrors = validateEnquiry(next);
       setErrors(prev => {
         const updated = { ...prev };
-        for (const field of ['fullName', 'mobile', 'email', 'propertyType', 'preferredLocation', 'budget', 'message', 'referrerName', 'referrerMobile']) {
-          if (field === name || (name.startsWith('referrer') && field.startsWith('referrer'))) {
+        const fields = ['fullName', 'mobileCountry', 'mobile', 'email', 'propertyType', 'preferredLocation', 'budget', 'message', 'referrerName', 'referrerCountry', 'referrerMobile'];
+        for (const field of fields) {
+          const related = field === name
+            || (name.startsWith('referrer') && field.startsWith('referrer'))
+            || ((name === 'mobileCountry' || name === 'mobile') && (field === 'mobileCountry' || field === 'mobile'));
+          if (related) {
             if (nextErrors[field]) updated[field] = nextErrors[field];
             else delete updated[field];
           }
@@ -155,7 +161,7 @@ export default function EnquiryForm({ title, subtitle, initialValues, className 
     const enquiryId = createEnquiryId();
     const submittedAt = formatEnquiryDate();
     const companyWaNumber = normalizeMobile(CONFIG.whatsappNumber).e164;
-    const customerWaNumber = normalizeMobile(data.mobile).e164;
+    const customerWaNumber = normalizeMobile(data.mobile, data.mobileCountry).e164;
     const companyWaMessage = buildCompanyWhatsAppMessage({
       data, enquiryId, submittedAt, companyName: CONFIG.companyName,
     });
@@ -218,7 +224,7 @@ export default function EnquiryForm({ title, subtitle, initialValues, className 
       enquiryId,
       submittedAt,
       firstName: data.fullName.trim().split(/\s+/)[0],
-      formattedMobile: formatIndianMobile(data.mobile),
+      formattedMobile: formatMobile(data.mobile, data.mobileCountry),
       customerEmail: data.email.trim(),
       companyEmail: ENQUIRY_CONFIG.companyEmail,
       companyWaUrl,
@@ -493,20 +499,36 @@ export default function EnquiryForm({ title, subtitle, initialValues, className 
             <FieldError name="fullName" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-4">
             <div>
               <label htmlFor={fieldId('mobile')} className={labelBase}>
                 Mobile Number <span aria-hidden="true">*</span><span className="sr-only">(required)</span>
               </label>
-              <input
-                {...fieldProps('mobile')}
-                type="tel"
-                required
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder="+91 98765 43210"
-                maxLength={16}
-              />
+              <div className="flex gap-2">
+                <select
+                  {...fieldProps('mobileCountry')}
+                  required
+                  aria-label="Mobile country code"
+                  className={`${inputBase} ${errors.mobileCountry ? inputBad : inputOk} w-[8.75rem] sm:w-[9.5rem] shrink-0 px-2.5`}
+                >
+                  {COUNTRY_CODES.map(country => (
+                    <option key={country.code} value={country.code}>
+                      {country.code} {country.label}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  {...fieldProps('mobile')}
+                  type="tel"
+                  required
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  placeholder={values.mobileCountry === '+91' ? '98765 43210' : 'Mobile number'}
+                  maxLength={16}
+                  className={`${inputBase} ${errors.mobile ? inputBad : inputOk} min-w-0 flex-1 px-3`}
+                />
+              </div>
+              <FieldError name="mobileCountry" />
               <FieldError name="mobile" />
             </div>
             <div>
@@ -615,14 +637,29 @@ export default function EnquiryForm({ title, subtitle, initialValues, className 
               <label htmlFor={fieldId('referrerMobile')} className={labelBase}>
                 Referrer&apos;s Mobile Number <span className="normal-case font-medium tracking-normal text-stone-400">(optional)</span>
               </label>
-              <input
-                {...fieldProps('referrerMobile')}
-                type="tel"
-                inputMode="tel"
-                autoComplete="off"
-                placeholder="+91 98765 43210"
-                maxLength={16}
-              />
+              <div className="flex gap-2">
+                <select
+                  {...fieldProps('referrerCountry')}
+                  aria-label="Referrer mobile country code"
+                  className={`${inputBase} ${errors.referrerCountry ? inputBad : inputOk} w-[8.75rem] sm:w-[9.5rem] shrink-0 px-2.5`}
+                >
+                  {COUNTRY_CODES.map(country => (
+                    <option key={country.code} value={country.code}>
+                      {country.code} {country.label}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  {...fieldProps('referrerMobile')}
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder={values.referrerCountry === '+91' ? '98765 43210' : 'Mobile number'}
+                  maxLength={16}
+                  className={`${inputBase} ${errors.referrerMobile ? inputBad : inputOk} min-w-0 flex-1 px-3`}
+                />
+              </div>
+              <FieldError name="referrerCountry" />
               <FieldError name="referrerMobile" />
             </div>
           </div>
