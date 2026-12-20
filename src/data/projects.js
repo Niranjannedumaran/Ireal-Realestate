@@ -1,5 +1,4 @@
 export const PROJECTS = [
-  // ── ONGOING ────────────────────────────────────────────
   {
     id: 204, projectStatus: 'ongoing',
     title: 'Ram Nagar', location: 'Chennai', typeName: 'Residential Plot',
@@ -53,17 +52,6 @@ export const PROJECTS = [
     features: ['DTCP Approval In Progress', 'Green Spaces', 'Modern Amenities'],
     documentation: ['Sai Ram Garden.pdf'],
   },
-  {
-    id: 206, projectStatus: 'ongoing',
-    title: 'A.G.P Highway Park', location: 'Chennai', typeName: 'Residential Plot',
-    approval: 'DTCP In Progress',
-    image: '/assets/thumb-high-quality-city.jpg',
-    gallery: ['/assets/thumb-high-quality-city.jpg'],
-    description: 'Ongoing residential development near highway with excellent connectivity and infrastructure planning.',
-    features: ['DTCP Approval In Progress', 'Highway Connectivity', 'Planned Infrastructure'],
-    documentation: ['AGP Highway Park.pdf'],
-  },
-  // ── COMPLETED ──────────────────────────────────────────
   {
     id: 108, projectStatus: 'completed',
     title: 'Krishna Avenue', location: 'Morapakkam, Chennai', typeName: 'Residential Plot',
@@ -124,6 +112,16 @@ export const PROJECTS = [
     description: 'Completed residential plot development by SVR IREAL CITY. DTCP approved plots with clear title and developed infrastructure.',
     features: ['DTCP Approved', 'Clear Title', 'Developed Infrastructure', 'Completed Project'],
     documentation: [],
+  },
+  {
+    id: 206, projectStatus: 'ongoing',
+    title: 'A.G.P Highway Park', location: 'Chennai', typeName: 'Residential Plot',
+    approval: 'DTCP In Progress',
+    image: '/assets/thumb-high-quality-city.jpg',
+    gallery: ['/assets/thumb-high-quality-city.jpg'],
+    description: 'Ongoing residential development near highway with excellent connectivity and infrastructure planning.',
+    features: ['DTCP Approval In Progress', 'Highway Connectivity', 'Planned Infrastructure'],
+    documentation: ['AGP Highway Park.pdf'],
   },
   {
     id: 106, projectStatus: 'completed',

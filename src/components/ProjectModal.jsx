@@ -1,32 +1,29 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  X, FileText, Download, ArrowLeft, MessageCircle, MapPin,
+  X, FileText, MessageCircle, MapPin,
   CheckCircle, Clock, ExternalLink, ArrowUpRight,
 } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/config';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { slugify } from '../utils/slug';
+import PdfViewer from './PdfViewer';
 
 export default function ProjectModal({ project, onClose }) {
   const [pdfFile, setPdfFile] = useState(null);
   const [activeImg, setActiveImg] = useState(project.image);
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
-  const pdfBackBtnRef = useRef(null);
   const { projectStatus, title, location, typeName, approval, gallery, description, features, documentation } = project;
   const isCompleted = projectStatus === 'completed';
   const waMsg = `Hi, I'm interested in ${title} in ${location}. Please share more details and arrange a site visit.`;
   const titleId = 'project-modal-title';
   const descriptionId = 'project-modal-description';
 
-  useFocusTrap(true, dialogRef, {
-    onEscape: () => {
-      if (pdfFile) setPdfFile(null);
-      else onClose();
-    },
-    initialFocusRef: pdfFile ? pdfBackBtnRef : closeBtnRef,
-    resetKey: pdfFile ? `pdf-${pdfFile}` : 'modal',
+  useFocusTrap(!pdfFile, dialogRef, {
+    onEscape: onClose,
+    initialFocusRef: closeBtnRef,
+    resetKey: 'project-modal',
   });
 
   useEffect(() => {
@@ -43,60 +40,11 @@ export default function ProjectModal({ project, onClose }) {
 
   if (pdfFile) {
     return (
-      <div className="fixed inset-0 z-[60] bg-stone-950/90 flex items-center justify-center p-2 sm:p-4">
-        <div
-          ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="pdf-viewer-title"
-          tabIndex={-1}
-          className="bg-white rounded-2xl w-full max-w-6xl h-[95vh] flex flex-col shadow-2xl border border-stone-200 focus:outline-none"
-        >
-          <div className="flex items-center justify-between gap-3 p-3 sm:p-4 border-b border-stone-200 shrink-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <button
-                type="button"
-                ref={pdfBackBtnRef}
-                onClick={() => setPdfFile(null)}
-                aria-label="Back to project details"
-                className="p-2 rounded-lg text-stone-600 hover:bg-stone-100 transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-              >
-                <ArrowLeft className="w-5 h-5" aria-hidden="true" />
-              </button>
-              <div className="min-w-0">
-                <h2 id="pdf-viewer-title" className="text-sm sm:text-base font-bold text-stone-900 truncate">{pdfFile}</h2>
-                <p className="text-xs text-stone-500 truncate">{title}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <a
-                href={`/${encodeURIComponent(pdfFile)}`}
-                download
-                aria-label={`Download ${pdfFile}`}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-stone-300 hover:bg-stone-50 text-xs font-semibold text-stone-700 transition-colors"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span className="hidden sm:inline">Download</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setPdfFile(null)}
-                aria-label="Close PDF preview"
-                className="p-2 rounded-lg text-stone-600 hover:bg-stone-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-          <div className="flex-1 overflow-hidden relative bg-stone-100 rounded-b-2xl">
-            <iframe
-              src={`/${encodeURIComponent(pdfFile)}`}
-              className="w-full h-full border-0"
-              title={`${pdfFile} preview`}
-            />
-          </div>
-        </div>
-      </div>
+      <PdfViewer
+        file={pdfFile}
+        projectTitle={title}
+        onClose={() => setPdfFile(null)}
+      />
     );
   }
 
@@ -223,7 +171,18 @@ export default function ProjectModal({ project, onClose }) {
             ) : (
               <div className="text-[11px] text-stone-500 bg-stone-50 p-3 sm:p-3.5 rounded-xl border border-stone-200 flex items-start gap-2">
                 <FileText className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>No public documentation is currently available for this project. Please contact SVR IREAL CITY for further information.</span>
+                <span>
+                  No public documentation is currently available for this project. Please contact SVR IREAL CITY for further information.{' '}
+                  <a
+                    href={getWhatsAppUrl(`Hi, please share the documentation for ${title}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-amber-800 underline hover:text-amber-950"
+                  >
+                    Request documents on WhatsApp
+                  </a>
+                  .
+                </span>
               </div>
             )}
           </div>

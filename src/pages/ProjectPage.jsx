@@ -9,6 +9,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import ProjectVideo from '../components/ProjectVideo';
 import ProjectCard from '../components/ProjectCard';
 import WhatsAppIcon from '../components/WhatsAppIcon';
+import PdfViewer from '../components/PdfViewer';
 import NotFoundPage from './NotFoundPage';
 import { PROJECTS } from '../data/projects';
 import { getWhatsAppUrl, OWNER_NAME } from '../data/config';
@@ -20,9 +21,11 @@ export default function ProjectPage() {
   const navigate = useNavigate();
   const project = PROJECTS.find(p => slugify(p.title) === slug);
   const [activeImg, setActiveImg] = useState(project?.image || '');
+  const [pdfFile, setPdfFile] = useState(null);
 
   useEffect(() => {
     setActiveImg(project?.image || '');
+    setPdfFile(null);
   }, [project?.image]);
 
   useEffect(() => {
@@ -231,12 +234,11 @@ export default function ProjectPage() {
           {documentation && documentation.length > 0 ? (
             <div className="space-y-3">
               {documentation.map(doc => (
-                <a
+                <button
+                  type="button"
                   key={doc}
-                  href={`/${encodeURIComponent(doc)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-4 p-4 bg-white rounded-2xl border border-stone-200 hover:border-amber-500 hover:bg-amber-50/50 transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                  onClick={() => setPdfFile(doc)}
+                  className="w-full flex items-center justify-between gap-4 p-4 bg-white rounded-2xl border border-stone-200 hover:border-amber-500 hover:bg-amber-50/50 transition-all group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                 >
                   <span className="flex items-center gap-3 min-w-0">
                     <span className="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
@@ -244,17 +246,28 @@ export default function ProjectPage() {
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold text-stone-900 group-hover:text-amber-900 truncate">{doc}</span>
-                      <span className="block text-xs text-stone-500">Open PDF in a new tab</span>
+                      <span className="block text-xs text-stone-500">Click to preview PDF</span>
                     </span>
                   </span>
                   <ExternalLink className="w-4 h-4 text-stone-400 group-hover:text-amber-600 shrink-0" aria-hidden="true" />
-                </a>
+                </button>
               ))}
             </div>
           ) : (
             <div className="text-sm text-stone-500 bg-white p-5 rounded-2xl border border-stone-200 flex items-start gap-2.5">
               <FileText className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>No public documentation is currently available for this project. Please contact SVR IREAL CITY for further information.</span>
+              <span>
+                No public documentation is currently available for this project. Please contact SVR IREAL CITY for further information.{' '}
+                <a
+                  href={getWhatsAppUrl(`Hi ${OWNER_NAME}, please share the documentation for ${title}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-amber-800 underline hover:text-amber-950"
+                >
+                  Request documents on WhatsApp
+                </a>
+                .
+              </span>
             </div>
           )}
         </div>
@@ -314,6 +327,14 @@ export default function ProjectPage() {
           Back to all projects
         </Link>
       </div>
+
+      {pdfFile && (
+        <PdfViewer
+          file={pdfFile}
+          projectTitle={title}
+          onClose={() => setPdfFile(null)}
+        />
+      )}
     </article>
   );
 }
