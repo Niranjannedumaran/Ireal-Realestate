@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Download, FileText, X } from 'lucide-react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
@@ -27,15 +28,19 @@ export default function PdfViewer({ file, projectTitle, onClose }) {
     };
   }, []);
 
-  return (
-    <div className="fixed inset-0 z-[80] bg-stone-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[120] bg-stone-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
+      onClick={onClose}
+    >
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="pdf-viewer-title"
         tabIndex={-1}
-        className="bg-white rounded-2xl w-full max-w-6xl h-[95vh] flex flex-col shadow-2xl border border-stone-200 overflow-hidden focus:outline-none"
+        onClick={e => e.stopPropagation()}
+        className="bg-white rounded-2xl w-full max-w-6xl h-[calc(100dvh-1rem)] sm:h-[95vh] flex flex-col shadow-2xl border border-stone-200 overflow-hidden focus:outline-none"
       >
         {/* Header — stays visible above the PDF */}
         <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-stone-200 bg-white shrink-0">
@@ -62,6 +67,7 @@ export default function PdfViewer({ file, projectTitle, onClose }) {
               type="button"
               ref={closeBtnRef}
               onClick={onClose}
+              aria-label="Close PDF preview"
               className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg bg-stone-900 hover:bg-amber-700 text-white text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
             >
               <X className="w-4 h-4" aria-hidden="true" />
@@ -79,6 +85,7 @@ export default function PdfViewer({ file, projectTitle, onClose }) {
           />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

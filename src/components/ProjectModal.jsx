@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   X, FileText, MessageCircle, MapPin,
@@ -48,9 +49,9 @@ export default function ProjectModal({ project, onClose }) {
     );
   }
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center"
+      className="fixed inset-0 z-[110] overflow-y-auto bg-stone-950/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center"
       onClick={onClose}
     >
       <div
@@ -213,6 +214,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
