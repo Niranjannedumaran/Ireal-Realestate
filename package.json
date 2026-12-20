@@ -20,6 +20,7 @@
   "dependencies": {
     "gsap": "^3.15.1",
     "lucide-react": "^1.92.0",
+    "pdfjs-dist": "^5.4.296",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-helmet-async": "^3.2.0",
