@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin } from 'lucide-react';
-import { getWhatsAppUrl, CONFIG } from '../data/config';
+import { getSecondaryWhatsAppUrl, getWhatsAppUrl, CONFIG } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
+import InstagramIcon from './InstagramIcon';
 import { slugify } from '../utils/slug';
 
 const links = [
@@ -96,6 +97,24 @@ export default function Footer() {
                 <Mail className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <a href={`mailto:${CONFIG.businessEmail}`} className="text-stone-400 hover:text-white transition-colors">
                   {CONFIG.businessEmail}
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
+                <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-white transition-colors">
+                  {CONFIG.whatsappDisplay}
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
+                <a href={getSecondaryWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-white transition-colors">
+                  {CONFIG.secondaryWhatsappDisplay}
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <InstagramIcon className="w-3.5 h-3.5 text-pink-400 shrink-0" />
+                <a href={CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-white transition-colors">
+                  @{CONFIG.instagramHandle}
                 </a>
               </div>
             </div>

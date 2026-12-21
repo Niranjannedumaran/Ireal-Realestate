@@ -68,6 +68,10 @@ To change the company inbox in one place, update `businessEmail` in `src/data/co
 ```js
 whatsappNumber: '919342044778',     // country code + number, digits only, no + or spaces
 whatsappDisplay: '+91 93420 44778', // how it appears on the site
+secondaryWhatsappNumber: '919840169572', // alternate WhatsApp contact shown in Contact + Footer
+secondaryWhatsappDisplay: '+91 98401 69572',
+instagramHandle: 'svrirealcity_1000',
+instagramUrl: 'https://www.instagram.com/svrirealcity_1000/',
 ```
 
 This single value is used everywhere: WhatsApp buttons, floating button, enquiry message, and the customer WhatsApp confirmation link.
