@@ -138,10 +138,10 @@ export default function Reviews() {
         <span className="text-xs uppercase font-bold tracking-widest text-amber-700 block mb-2">What Our Customers Say</span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif-display font-normal text-stone-900 mb-3">Customer Reviews</h2>
         <div className="inline-flex flex-col sm:flex-row items-center gap-3 mt-4 bg-white border border-stone-200 rounded-2xl px-6 py-4 shadow-sm">
-          <div className="text-5xl font-serif-display font-normal text-amber-600">4.5</div>
+          <div className="text-5xl font-serif-display font-normal text-amber-600">4.6</div>
           <div className="flex flex-col items-center sm:items-start gap-1">
-            <StarRating rating={4.5} size="w-5 h-5" />
-            <div className="text-sm font-semibold text-stone-700">4.5 / 5 from our customers</div>
+            <StarRating rating={4.6} size="w-5 h-5" />
+            <div className="text-sm font-semibold text-stone-700">4.6 / 5 from our customers</div>
             <div className="text-xs text-stone-500">Based on verified buyer feedback</div>
           </div>
         </div>

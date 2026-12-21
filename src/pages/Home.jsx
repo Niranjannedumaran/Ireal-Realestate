@@ -230,7 +230,7 @@ export default function HomePage() {
                 { val:'14', target:'14', suffix:'+', label:'Projects Delivered' },
                 { val:'8',  target:'8',  suffix:'',  label:'Completed Projects' },
                 { val:'ISO',target:null, suffix:'',  label:'9001:2015 Certified' },
-                { val:'4.5★',target:null,suffix:'',  label:'Customer Rating' },
+                { val:'4.6★',target:null,suffix:'',  label:'Customer Rating' },
               ].map((s, i) => (
                 <div key={s.label} className="gs-stat">
                   <div className="text-4xl md:text-6xl tracking-tight mb-2 font-serif-display font-normal text-amber-300">
