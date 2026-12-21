@@ -10,7 +10,7 @@ import { CONFIG } from '../data/config';
 const ACHIEVEMENTS = [
   { Icon: Trophy,  value: '15+',  label: 'Years of Excellence' },
   { Icon: Star,    value: '14',   label: 'Projects Delivered' },
-  { Icon: Users,   value: '500+', label: 'Happy Customers' },
+  { Icon: Users,   value: '1000+', label: 'Happy Customers' },
   { Icon: Award,   value: 'ISO',  label: '9001:2015 Certified' },
 ];
 
