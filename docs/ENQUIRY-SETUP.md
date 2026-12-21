@@ -166,7 +166,7 @@ Restart `npm run dev` (or `npm run build` / `npm run preview`) after changing `.
 
 ### Step G — (Recommended) Restrict origins in EmailJS
 
-In the EmailJS dashboard, set the allowed origin(s) to `https://svrirealcity.com` (and `http://localhost:5173` / `http://127.0.0.1:4173` while testing) if your dashboard version offers origin restrictions. This reduces abuse of the public key. This is optional on the free tier.
+In the EmailJS dashboard, set the allowed origin(s) to `https://www.svrirealcity.in` (and `http://localhost:5173` / `http://127.0.0.1:4173` while testing) if your dashboard version offers origin restrictions. This reduces abuse of the public key. This is optional on the free tier.
 
 ---
 
@@ -271,8 +271,8 @@ The project already includes `vercel.json` with an SPA rewrite so routes like `/
    - `VITE_EMAILJS_COMPANY_TEMPLATE_ID`
    - `VITE_EMAILJS_CUSTOMER_TEMPLATE_ID`
 5. Click **Deploy**.
-6. After deployment, add the Vercel domain (e.g. `https://svrirealcity.com`) to your EmailJS allowed origins if you enabled origin restrictions.
-7. For a custom domain: Vercel → Project → **Settings → Domains** → add `svrirealcity.com` and `www.svrirealcity.com`, then update DNS records as instructed by Vercel.
+6. After deployment, add the Vercel domain (e.g. `https://www.svrirealcity.in`) to your EmailJS allowed origins if you enabled origin restrictions.
+7. For a custom domain: Vercel → Project → **Settings → Domains** → add `svrirealcity.in` and `www.svrirealcity.in`, then update DNS records as instructed by Vercel.
 8. Any later push to `main` redeploys automatically. If you add/change environment variables, press **Redeploy** so the new values are compiled into the static site.
 
 > `public/videos/` contains the project videos (several MB each). They are served as static files by Vercel and are not counted in the build function. Vercel Hobby has a **100 GB/month** data transfer allowance, which is normally plenty for a small brochure site; very popular videos can consume it faster.

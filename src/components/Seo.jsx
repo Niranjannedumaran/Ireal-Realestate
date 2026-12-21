@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export const SITE_URL = 'https://svrirealcity.com';
+export const SITE_URL = 'https://www.svrirealcity.in';
 const DEFAULT_IMAGE = `${SITE_URL}/assets/logo-mark.png`;
 
 function setMeta(attr, key, content) {
