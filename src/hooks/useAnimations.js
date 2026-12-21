@@ -14,12 +14,112 @@
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 const REDUCED =
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ══════════════════════════════════════════════════════════════
+   0.  GSAP SCROLLSMOOTHER (inertial page scroll)
+   ══════════════════════════════════════════════════════════════ */
+export function initSmoothScroll() {
+  if (REDUCED || typeof window === 'undefined') return null;
+  const wrapper = document.getElementById('smooth-wrapper');
+  const content = document.getElementById('smooth-content');
+  if (!wrapper || !content) return null;
+
+  const existing = ScrollSmoother.get();
+  if (existing) return existing;
+
+  const smoother = ScrollSmoother.create({
+    wrapper,
+    content,
+    smooth: 1.1,
+    speed: 1,
+    smoothTouch: 0, // keep native touch scrolling on phones/tablets
+    effects: false,
+    normalizeScroll: false,
+    ignoreMobileResize: true,
+  });
+  // Prevent native CSS smooth scrolling from fighting ScrollSmoother
+  document.documentElement.style.scrollBehavior = 'auto';
+  return smoother;
+}
+
+export function killSmoothScroll() {
+  const smoother = ScrollSmoother.get();
+  if (smoother) smoother.kill();
+}
+
+let _smoothPauseCount = 0;
+
+/** Pause/resume inertial scrolling while modals or drawers are open. */
+export function pauseSmoothScroll() {
+  const smoother = ScrollSmoother.get();
+  if (!smoother) return () => {};
+  _smoothPauseCount += 1;
+  if (_smoothPauseCount === 1) smoother.paused(true);
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    _smoothPauseCount = Math.max(0, _smoothPauseCount - 1);
+    if (_smoothPauseCount === 0) {
+      const current = ScrollSmoother.get();
+      if (current) current.paused(false);
+    }
+  };
+}
+
+/**
+ * Scroll the page to a pixel position, element, or CSS selector.
+ * Uses ScrollSmoother when active and falls back to native scrolling.
+ */
+export function scrollPageTo(target, smooth = true, offset = 0) {
+  if (typeof window === 'undefined') return;
+  const reduced = REDUCED || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shouldSmooth = smooth && !reduced;
+  const smoother = ScrollSmoother.get();
+  const position = offset ? `top ${offset}px` : 'top top';
+
+  if (smoother) {
+    const hasInertia = smoother.smooth() > 0;
+    if (typeof target === 'number') {
+      if (shouldSmooth && !hasInertia) {
+        window.scrollTo({ top: target, behavior: 'smooth' });
+      } else {
+        smoother.scrollTo(target, shouldSmooth);
+      }
+      return;
+    }
+    if (!target) return;
+    if (!hasInertia) {
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: shouldSmooth ? 'smooth' : 'auto' });
+      return;
+    }
+    if (shouldSmooth) {
+      smoother.scrollTo(target, true, position);
+    } else {
+      const y = smoother.offset(target, position);
+      smoother.scrollTo(y, false);
+    }
+    return;
+  }
+
+  let top;
+  if (typeof target === 'number') {
+    top = target;
+  } else if (target) {
+    top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+  } else {
+    return;
+  }
+  window.scrollTo({ top, behavior: shouldSmooth ? 'smooth' : 'auto' });
+}
 
 /* ══════════════════════════════════════════════════════════════
    1.  SMOOTH SCROLL — wires all <a href="#..."> clicks
@@ -33,18 +133,18 @@ export function setupSmoothScroll() {
     const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    const offset = 96; // matches scroll-padding-top: 6rem
-    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-    window.scrollTo({ top, behavior: REDUCED ? 'auto' : 'smooth' });
+    scrollPageTo(target, true, 96); // matches scroll-padding-top: 6rem
   };
   document.addEventListener('click', handleClick);
   return () => document.removeEventListener('click', handleClick);
 }
 
 /* Kill ScrollTrigger instances when the single-page Home unmounts so route
-   pages do not inherit pinned sections or scroll measurements. */
+   pages do not inherit pinned sections or scroll measurements. Keep the
+   ScrollSmoother instance itself alive — it lives in the persistent Layout. */
 export function cleanupAnimations() {
   ScrollTrigger.getAll().forEach(trigger => {
+    if (trigger.vars?.id === 'ScrollSmoother' || trigger.vars?.data === 'ScrollSmoother') return;
     try {
       trigger.kill(true);
     } catch (_) {
@@ -389,7 +489,7 @@ export function setupPortfolioCarousel() {
       const range = Math.abs(st.end - st.start);
       const frac  = (cardW / (track.scrollWidth - window.innerWidth + 80)) * range;
       const docEl = document.scrollingElement || document.documentElement;
-      docEl.scrollTo({ top: docEl.scrollTop + dir * frac, behavior: 'smooth' });
+      scrollPageTo(docEl.scrollTop + dir * frac, true);
     };
 
   } else {

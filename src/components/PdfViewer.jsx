@@ -6,6 +6,7 @@ import {
   Download, FileText, X, Loader2, AlertTriangle, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { pauseSmoothScroll } from '../hooks/useAnimations';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -82,7 +83,9 @@ export default function PdfViewer({ file, projectTitle, onClose }) {
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const resumeSmoothScroll = pauseSmoothScroll();
     return () => {
+      resumeSmoothScroll();
       document.body.style.overflow = previousOverflow;
     };
   }, []);

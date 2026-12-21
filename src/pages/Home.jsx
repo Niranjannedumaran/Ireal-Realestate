@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   TrendingUp, Waves, Landmark, ArrowRight,
   Home, Building2, Map, Key, Calendar, BarChart2,
@@ -134,9 +134,11 @@ export default function HomePage() {
     return () => {
       clearTimeout(timer);
       removeSmoothScroll?.();
-      cleanupAnimations();
     };
   }, []);
+
+  // Revert ScrollTrigger pins/spacers before React removes Home's DOM on route change
+  useLayoutEffect(() => () => cleanupAnimations(), []);
 
   function toggleFaq(i) {
     setOpenFaq(prev => (prev === i ? null : i));

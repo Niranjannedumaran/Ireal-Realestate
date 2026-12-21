@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { getWhatsAppUrl, OWNER_NAME } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { pauseSmoothScroll } from '../hooks/useAnimations';
 
 const desktopNavLinks = [
   { to: '/locations',      label: 'Locations' },
@@ -43,7 +44,9 @@ export default function Navbar() {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const resumeSmoothScroll = pauseSmoothScroll();
     return () => {
+      resumeSmoothScroll();
       document.body.style.overflow = previousOverflow;
     };
   }, [open]);

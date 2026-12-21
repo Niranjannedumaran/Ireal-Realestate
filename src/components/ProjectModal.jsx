@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/config';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { pauseSmoothScroll } from '../hooks/useAnimations';
 import { slugify } from '../utils/slug';
 import PdfViewer from './PdfViewer';
 
@@ -31,9 +32,11 @@ export default function ProjectModal({ project, onClose }) {
     const previousOverflow = document.body.style.overflow;
     document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
+    const resumeSmoothScroll = pauseSmoothScroll();
     setActiveImg(project.image);
     setPdfFile(null);
     return () => {
+      resumeSmoothScroll();
       document.body.classList.remove('modal-open');
       document.body.style.overflow = previousOverflow;
     };

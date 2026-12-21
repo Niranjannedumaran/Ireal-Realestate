@@ -7,7 +7,6 @@
    ============================================================ */
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
   body {
@@ -33,10 +32,9 @@
 .font-serif-display { font-family: 'DM Serif Display', serif; }
 
 /* ============================================================
-   SMOOTH SCROLL
+   SMOOTH SCROLL (handled by GSAP ScrollSmoother)
    ============================================================ */
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 6rem;
 }
 @media (prefers-reduced-motion: reduce) {

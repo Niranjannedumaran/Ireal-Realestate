@@ -1,26 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-
-function scrollInstant(targetOrCoords) {
-  const html = document.documentElement;
-  const previous = html.style.scrollBehavior;
-  html.style.scrollBehavior = 'auto';
-
-  if (typeof targetOrCoords === 'number') {
-    window.scrollTo(0, targetOrCoords);
-  } else if (targetOrCoords) {
-    targetOrCoords.scrollIntoView({ behavior: 'auto', block: 'start' });
-  }
-
-  requestAnimationFrame(() => {
-    html.style.scrollBehavior = previous;
-  });
-}
+import { scrollPageTo } from '../hooks/useAnimations';
 
 /**
- * Handles route-level scroll behavior:
+ * Handles route-level scroll behavior with GSAP ScrollSmoother:
  * - Navigating to a new page scrolls to the top.
- * - Same-page hash links scroll smoothly to the section.
+ * - Same-page hash links glide smoothly to the section.
  * - Cross-page hash links jump to the section after the destination has
  *   rendered, then settle once more after layout/ScrollTrigger measurements.
  */
@@ -45,23 +30,26 @@ export default function ScrollManager() {
       if (samePage && !isInitial) {
         const target = document.getElementById(id);
         if (target) {
-          target.scrollIntoView({
-            behavior: reduceMotion ? 'auto' : 'smooth',
-            block: 'start',
-          });
+          scrollPageTo(target, !reduceMotion, 96);
         }
         return undefined;
       }
 
       // Destination page may still be painting / measuring ScrollTriggers.
-      timers.push(setTimeout(() => scrollInstant(document.getElementById(id)), 120));
-      timers.push(setTimeout(() => scrollInstant(document.getElementById(id)), 450));
+      timers.push(setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) scrollPageTo(target, false, 96);
+      }, 120));
+      timers.push(setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) scrollPageTo(target, false, 96);
+      }, 450));
       return () => timers.forEach(clearTimeout);
     }
 
     if (isInitial) return undefined;
 
-    scrollInstant(0);
+    scrollPageTo(0, false);
 
     if (pathname) {
       requestAnimationFrame(() => {

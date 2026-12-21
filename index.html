@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="antialiased scroll-smooth">
+<html lang="en" class="antialiased">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -117,6 +117,41 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <div id="svr-loader" aria-hidden="true">
+      <div class="svr-loader-box">
+        <img src="/assets/logo-mark.png" alt="" />
+        <span>SVR IREAL CITY</span>
+      </div>
+    </div>
+    <style>
+      #svr-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #F7F5F0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .svr-loader-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .svr-loader-box img { height: 64px; width: auto; }
+      .svr-loader-box span {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #1A1A1A;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #svr-loader { display: none; }
+      }
+    </style>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
