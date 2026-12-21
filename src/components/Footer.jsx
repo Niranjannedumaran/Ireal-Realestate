@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin } from 'lucide-react';
-import { getSecondaryWhatsAppUrl, getWhatsAppUrl, CONFIG } from '../data/config';
+import { getWhatsAppUrl, CONFIG } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
 import InstagramIcon from './InstagramIcon';
 import { slugify } from '../utils/slug';
@@ -103,12 +103,6 @@ export default function Footer() {
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                 <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-white transition-colors">
                   {CONFIG.whatsappDisplay}
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
-                <a href={getSecondaryWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-white transition-colors">
-                  {CONFIG.secondaryWhatsappDisplay}
                 </a>
               </div>
               <div className="flex items-center gap-2">

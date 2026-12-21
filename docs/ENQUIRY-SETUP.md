@@ -66,10 +66,8 @@ To change the company inbox in one place, update `businessEmail` in `src/data/co
 - File: **`src/data/config.js`**
 
 ```js
-whatsappNumber: '919342044778',     // country code + number, digits only, no + or spaces
-whatsappDisplay: '+91 93420 44778', // how it appears on the site
-secondaryWhatsappNumber: '919840169572', // alternate WhatsApp contact shown in Contact + Footer
-secondaryWhatsappDisplay: '+91 98401 69572',
+whatsappNumber: '919840169572',     // country code + number, digits only, no + or spaces
+whatsappDisplay: '+91 98401 69572', // how it appears on the site
 instagramHandle: 'svrirealcity_1000',
 instagramUrl: 'https://www.instagram.com/svrirealcity_1000/',
 ```
@@ -129,8 +127,8 @@ The site sends these variables to both templates. Every one of them is already a
 | `submitted_at` | `21 Dec 2026, 5:42 pm` | Formatted in India time. |
 | `company_name` | `SVR IREAL CITY` | |
 | `company_email` | `contact@svrirealcity.com` | |
-| `company_whatsapp_display` | `+91 93420 44778` | |
-| `company_whatsapp_url` | `https://wa.me/919342044778?text=...` | Opens WhatsApp chat with the company. |
+| `company_whatsapp_display` | `+91 98401 69572` | |
+| `company_whatsapp_url` | `https://wa.me/919840169572?text=...` | Opens WhatsApp chat with the company. |
 | `customer_name` | `Ramesh Kumar` | |
 | `customer_first_name` | `Ramesh` | |
 | `customer_mobile` | `+91 98765 43210` | Formatted with the selected country code (`+91`, `+971`, `+44`, …). |
@@ -222,7 +220,7 @@ Use your own email as the customer email so you can see both messages.
 
 1. Fill all fields and press **Submit Enquiry**.
 2. The button changes to **Sending your enquiry…** with a spinner.
-3. A new WhatsApp tab opens with the company number `+91 93420 44778` and the full enquiry message. **Press Send in WhatsApp** (or close the tab to skip in testing).
+3. A new WhatsApp tab opens with the company number `+91 98401 69572` and the full enquiry message. **Press Send in WhatsApp** (or close the tab to skip in testing).
 4. Check the company inbox (`VITE_COMPANY_EMAIL`) → email subject `NEW PROPERTY ENQUIRY - <Customer Name>`, HTML layout intact, referral section reads "—" / "No" when not provided.
 5. Check the customer inbox → subject `Your Property Enquiry Has Been Received`, summary and message correct.
 6. Back on the site, the confirmation panel shows reference ID, each channel as **Sent**, and two buttons:

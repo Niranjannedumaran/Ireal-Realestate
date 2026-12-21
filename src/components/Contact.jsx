@@ -1,12 +1,11 @@
 import { Mail, MapPin } from 'lucide-react';
-import { CONFIG, getSecondaryWhatsAppUrl, getWhatsAppUrl, OWNER_NAME } from '../data/config';
+import { CONFIG, getWhatsAppUrl, OWNER_NAME } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
 import InstagramIcon from './InstagramIcon';
 import EnquiryForm from './EnquiryForm';
 
 export default function Contact() {
   const waUrl = getWhatsAppUrl();
-  const secondaryWaUrl = getSecondaryWhatsAppUrl();
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto scroll-mt-24">
@@ -36,19 +35,6 @@ export default function Contact() {
                 <div className="text-xs font-bold text-stone-500 uppercase tracking-wide mb-0.5">WhatsApp</div>
                 <div className="text-sm font-semibold text-stone-900">{CONFIG.whatsappDisplay}</div>
                 <div className="text-xs text-stone-400 mt-0.5">{OWNER_NAME} · {CONFIG.ownerTitle}</div>
-              </div>
-            </a>
-
-            {/* WhatsApp — alternate number */}
-            <a href={secondaryWaUrl} target="_blank" rel="noopener noreferrer"
-               className="flex items-start gap-4 p-4 bg-white rounded-2xl border border-stone-200 shadow-sm hover:border-[#25D366]/50 hover:shadow-md transition-all group">
-              <div className="w-10 h-10 rounded-xl bg-[#25D366]/10 text-[#25D366] flex items-center justify-center shrink-0 group-hover:bg-[#25D366] group-hover:text-white transition-colors" aria-hidden="true">
-                <WhatsAppIcon className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-bold text-stone-500 uppercase tracking-wide mb-0.5">Alternate WhatsApp</div>
-                <div className="text-sm font-semibold text-stone-900">{CONFIG.secondaryWhatsappDisplay}</div>
-                <div className="text-xs text-stone-400 mt-0.5">SVR IREAL CITY</div>
               </div>
             </a>
 
