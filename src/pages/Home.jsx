@@ -50,7 +50,7 @@ const FAQS = [
 /* ─── Services data ─────────────────────────────────────────── */
 const SERVICES = [
   { Icon: Home,       title: 'Property Buying Assistance',  desc: 'Identify DTCP approved plots and completed layouts across Chennai that match your budget and desired timeline.',               msg: `Hi ${OWNER_NAME}, I would like assistance with buying a property in Chennai.` },
-  { Icon: Building2,  title: 'Ongoing Project Inquiries',   desc: 'Get the latest updates on our ongoing projects — High Quality City, Shankar Nagar, Sri Padhmavathy Nagar and more.',         msg: `Hi ${OWNER_NAME}, I would like information about your ongoing projects.` },
+  { Icon: Building2,  title: 'Ongoing Project Inquiries',   desc: 'Get the latest updates on our ongoing projects — High Quality City, Shankar Nagar, Sri Padhmavathy Garden and more.',         msg: `Hi ${OWNER_NAME}, I would like information about your ongoing projects.` },
   { Icon: Map,        title: 'Residential Plot Discovery',  desc: 'Discover verified DTCP approved plots along developing Chennai corridors for building or long-term investment growth.',       msg: `Hi ${OWNER_NAME}, I am looking for residential plots in Chennai.` },
   { Icon: CheckCircle2,title:'Documentation Support',       desc: 'Full documentation support including DTCP approvals, title deeds, and clear title for all completed projects.',               msg: `Hi ${OWNER_NAME}, I need help understanding the documentation for a project.` },
   { Icon: Calendar,   title: 'Site Visit Coordination',     desc: 'Accompanied property walkthroughs scheduled around your availability. Inspect the layout, road access, and infrastructure.', msg: `Hi ${OWNER_NAME}, I would like to schedule a site visit.` },

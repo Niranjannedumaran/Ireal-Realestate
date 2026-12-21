@@ -19,8 +19,13 @@ const links = [
 ];
 
 const completedProjects = [
-  'Varunapriya Nagar', 'Srinivasa Nagar', 'MMM City', 'Hasini Farm Land',
-  'Paradise Village', 'Arjun Garden', 'Manimekalai Nagar', 'Krishna Avenue',
+  'Krishna Avenue', 'Manimekalai Nagar', 'Paradise Village', 'Hasini Farm Land',
+  'Arjun Garden', 'MMM City', 'Srinivasa Nagar', 'Varunapriya Nagar',
+];
+
+const ongoingProjects = [
+  'Ram Nagar', 'Shankar Nagar', 'High Quality City', 'Sri Padhmavathy Garden',
+  'A.G.P Highway Park', 'Sai Ram Garden',
 ];
 
 export default function Footer() {
@@ -62,16 +67,30 @@ export default function Footer() {
 
           {/* Projects */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs uppercase tracking-widest text-amber-400 font-bold">Completed Projects</h4>
-            <ul className="text-xs text-stone-400 space-y-1.5">
-              {completedProjects.map(p => (
-                <li key={p}>
-                  <Link to={`/projects/${slugify(p)}`} className="hover:text-amber-300 transition-colors flex items-center gap-1.5">
-                    <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span> {p}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h4 className="text-xs uppercase tracking-widest text-amber-400 font-bold mb-4">Ongoing Projects</h4>
+              <ul className="text-xs text-stone-400 space-y-1.5">
+                {ongoingProjects.map(p => (
+                  <li key={p}>
+                    <Link to={`/projects/${slugify(p)}`} className="hover:text-amber-300 transition-colors flex items-center gap-1.5">
+                      <span className="text-blue-400 font-bold" aria-hidden="true">•</span> {p}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-xs uppercase tracking-widest text-amber-400 font-bold mb-4">Completed Projects</h4>
+              <ul className="text-xs text-stone-400 space-y-1.5">
+                {completedProjects.map(p => (
+                  <li key={p}>
+                    <Link to={`/projects/${slugify(p)}`} className="hover:text-amber-300 transition-colors flex items-center gap-1.5">
+                      <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span> {p}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Contact */}

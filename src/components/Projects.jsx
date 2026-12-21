@@ -48,8 +48,8 @@ export default function Projects({ onModalOpen, page = false }) {
           <div className="flex flex-wrap items-center gap-2 bg-stone-100 p-1.5 rounded-3xl sm:rounded-full" role="group" aria-label="Filter projects by status">
             {[
               { key: 'all',       label: 'All Projects' },
-              { key: 'completed', label: '✓ Completed (8)' },
               { key: 'ongoing',   label: '⏳ Ongoing (6)' },
+              { key: 'completed', label: '✓ Completed (8)' },
             ].map(tab => (
               <button key={tab.key} type="button"
                       aria-pressed={filter === tab.key}
