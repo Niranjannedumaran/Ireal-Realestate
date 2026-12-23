@@ -3,6 +3,8 @@ import { Mail, MapPin } from 'lucide-react';
 import { getWhatsAppUrl, CONFIG } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
 import InstagramIcon from './InstagramIcon';
+import YouTubeIcon from './YouTubeIcon';
+import FacebookIcon from './FacebookIcon';
 import { slugify } from '../utils/slug';
 
 const links = [
@@ -50,6 +52,20 @@ export default function Footer() {
             <div className="flex items-center gap-3 text-xs text-stone-400">
               <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
               Direct WhatsApp Inquiries Available
+            </div>
+            <div className="flex items-center gap-2.5 pt-1">
+              <a href={CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="SVR IREAL CITY on Instagram"
+                 className="w-9 h-9 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-pink-400 hover:bg-pink-500 hover:text-white hover:border-pink-500 transition-colors">
+                <InstagramIcon className="w-4 h-4" />
+              </a>
+              <a href={CONFIG.youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label="SVR IREAL CITY on YouTube"
+                 className="w-9 h-9 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-red-500 hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors">
+                <YouTubeIcon className="w-4 h-4" />
+              </a>
+              <a href={CONFIG.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="SVR IREAL CITY on Facebook"
+                 className="w-9 h-9 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-blue-500 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-colors">
+                <FacebookIcon className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
@@ -128,6 +144,18 @@ export default function Footer() {
                 <InstagramIcon className="w-3.5 h-3.5 text-pink-400 shrink-0" />
                 <a href={CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-white transition-colors">
                   @{CONFIG.instagramHandle}
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <YouTubeIcon className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                <a href={CONFIG.youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-white transition-colors">
+                  SVR IREAL CITY
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <FacebookIcon className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                <a href={CONFIG.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-white transition-colors">
+                  SVR IREAL CITY
                 </a>
               </div>
             </div>

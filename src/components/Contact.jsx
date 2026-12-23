@@ -2,6 +2,8 @@ import { Mail, MapPin } from 'lucide-react';
 import { CONFIG, getWhatsAppUrl, OWNER_NAME } from '../data/config';
 import WhatsAppIcon from './WhatsAppIcon';
 import InstagramIcon from './InstagramIcon';
+import YouTubeIcon from './YouTubeIcon';
+import FacebookIcon from './FacebookIcon';
 import EnquiryForm from './EnquiryForm';
 
 export default function Contact() {
@@ -48,6 +50,32 @@ export default function Contact() {
                 <div className="text-xs font-bold text-stone-500 uppercase tracking-wide mb-0.5">Instagram</div>
                 <div className="text-sm font-semibold text-stone-900">@{CONFIG.instagramHandle}</div>
                 <div className="text-xs text-stone-400 mt-0.5">Follow SVR IREAL CITY</div>
+              </div>
+            </a>
+
+            {/* YouTube */}
+            <a href={CONFIG.youtubeUrl} target="_blank" rel="noopener noreferrer"
+               className="flex items-start gap-4 p-4 bg-white rounded-2xl border border-stone-200 shadow-sm hover:border-red-300 hover:shadow-md transition-all group">
+              <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0 group-hover:bg-red-600 group-hover:text-white transition-colors" aria-hidden="true">
+                <YouTubeIcon className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-stone-500 uppercase tracking-wide mb-0.5">YouTube</div>
+                <div className="text-sm font-semibold text-stone-900">@SVRirealcity1000</div>
+                <div className="text-xs text-stone-400 mt-0.5">Watch project site videos</div>
+              </div>
+            </a>
+
+            {/* Facebook */}
+            <a href={CONFIG.facebookUrl} target="_blank" rel="noopener noreferrer"
+               className="flex items-start gap-4 p-4 bg-white rounded-2xl border border-stone-200 shadow-sm hover:border-blue-300 hover:shadow-md transition-all group">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors" aria-hidden="true">
+                <FacebookIcon className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-stone-500 uppercase tracking-wide mb-0.5">Facebook</div>
+                <div className="text-sm font-semibold text-stone-900">{CONFIG.companyName}</div>
+                <div className="text-xs text-stone-400 mt-0.5">Follow us on Facebook</div>
               </div>
             </a>
 

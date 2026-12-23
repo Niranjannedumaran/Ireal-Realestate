@@ -10,6 +10,8 @@ export const CONFIG = {
   whatsappDisplay:'+91 99401 69572',
   instagramHandle: 'svrirealcity_1000',
   instagramUrl: 'https://www.instagram.com/svrirealcity_1000/',
+  youtubeUrl:     'https://www.youtube.com/@SVRirealcity1000',
+  facebookUrl:    'https://www.facebook.com/p/SVR-ireal-city-61576578533387/',
   businessEmail:  'contact@svrirealcity.com',
   headOffice:     'Plot No.187, 2nd Cross Street, Shanthi Nagar, Chrompet, Chennai – 600 044',
   branchOffice:   'No.453A, ECR Road, Krishnaveni Complex, Pudhupatinam, Kalpakkam, Chennai – 603 102',
