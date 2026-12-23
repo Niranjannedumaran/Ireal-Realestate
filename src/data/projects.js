@@ -13,7 +13,7 @@ export const PROJECTS = [
   },
   {
     id: 202, projectStatus: 'ongoing',
-    title: 'Shankar Nagar', location: 'Madhuranthagam, Chengalpattu', typeName: 'Residential Plot',
+    title: 'Shankar Nagar', location: 'Maduranthakam, Chengalpattu', typeName: 'Residential Plot',
     approval: 'DTCP In Progress',
     image: '/assets/thumb-sankar-nagar.jpg',
     video: '/videos/sankar-nagar.mp4',
@@ -24,7 +24,7 @@ export const PROJECTS = [
   },
   {
     id: 201, projectStatus: 'ongoing',
-    title: 'High Quality City', location: 'Madhuranthagam, Chengalpattu', typeName: 'Residential Layout',
+    title: 'High Quality City', location: 'Maduranthakam, Chengalpattu', typeName: 'Residential Layout',
     approval: 'DTCP In Progress',
     image: '/assets/thumb-high-quality-city.jpg',
     video: '/videos/high-quality-city.mp4',
@@ -46,7 +46,7 @@ export const PROJECTS = [
   },
   {
     id: 206, projectStatus: 'ongoing',
-    title: 'A.G.P Highway Park', location: 'Madhuranthagam, Chengalpattu', typeName: 'Residential Plot',
+    title: 'A.G.P Highway Park', location: 'Maduranthakam, Chengalpattu', typeName: 'Residential Plot',
     approval: 'DTCP In Progress',
     image: '/assets/thumb-high-quality-city.jpg',
     gallery: ['/assets/thumb-high-quality-city.jpg'],
@@ -56,7 +56,7 @@ export const PROJECTS = [
   },
   {
     id: 205, projectStatus: 'ongoing',
-    title: 'Sai Ram Garden', location: 'Madhuranthagam, Chengalpattu', typeName: 'Residential Plot',
+    title: 'Sai Ram Garden', location: 'Maduranthakam, Chengalpattu', typeName: 'Residential Plot',
     approval: 'DTCP In Progress',
     image: '/assets/thumb-sai-ram-garden.jpg',
     video: '/videos/sai-ram-garden.mp4',
@@ -69,7 +69,7 @@ export const PROJECTS = [
   // ── Completed Projects (in display order) ──────────────────
   {
     id: 108, projectStatus: 'completed',
-    title: 'Krishna Avenue', location: 'Madhuranthagam, Chengalpattu', typeName: 'Residential Plot',
+    title: 'Krishna Avenue', location: 'Maduranthakam, Chengalpattu', typeName: 'Residential Plot',
     approval: 'DTCP Approved',
     image: '/assets/thumb-krishna-avenue.jpg',
     video: '/videos/krishna-avenue.mp4',
@@ -80,7 +80,7 @@ export const PROJECTS = [
   },
   {
     id: 107, projectStatus: 'completed',
-    title: 'Manimekalai Nagar', location: 'Madhuranthagam, Chengalpattu', typeName: 'Residential Plot',
+    title: 'Manimekalai Nagar', location: 'Maduranthakam, Chengalpattu', typeName: 'Residential Plot',
     approval: 'DTCP Approved',
     image: '/assets/thumb-manimekalai-nagar.jpg',
     video: '/videos/manimekalai-nagar.mp4',
@@ -102,7 +102,7 @@ export const PROJECTS = [
   },
   {
     id: 104, projectStatus: 'completed',
-    title: 'Hasini Farm Land', location: 'Madhuranthagam, Chengalpattu', typeName: 'Farm Land',
+    title: 'Hasini Farm Land', location: 'Maduranthakam, Chengalpattu', typeName: 'Farm Land',
     approval: 'DTCP Approved',
     image: '/assets/thumb-hasini-farmland.jpg',
     video: '/videos/hasini-farmland.mp4',
@@ -135,7 +135,7 @@ export const PROJECTS = [
   },
   {
     id: 102, projectStatus: 'completed',
-    title: 'Srinivasa Nagar', location: 'Madhuranthagam, Chengalpattu', typeName: 'Residential Plot',
+    title: 'Srinivasa Nagar', location: 'Maduranthakam, Chengalpattu', typeName: 'Residential Plot',
     approval: 'DTCP Approved',
     image: '/assets/thumb-srinivasa-nagar.jpg',
     video: '/videos/srinivasa-nagar.mp4',
@@ -151,7 +151,7 @@ export const PROJECTS = [
   },
   {
     id: 101, projectStatus: 'completed',
-    title: 'Varunapriya Nagar', location: 'Singaperumal Koil, Chengalpattu', typeName: 'Residential Plot',
+    title: 'Varunapriya Nagar', location: 'Mahindra World City, Chengalpattu', typeName: 'Residential Plot',
     approval: 'DTCP Approved',
     image: '/assets/thumb-varunapriya-nagar.jpg',
     gallery: [
