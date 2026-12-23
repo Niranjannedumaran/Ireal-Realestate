@@ -148,7 +148,7 @@ export default function HomePage() {
     <>
       <Seo
         title="SVR IREAL CITY – DTCP Approved Plots & Real Estate in Chennai | ISO 9001:2015"
-        description="SVR IREAL CITY – ISO 9001:2015 certified real estate developer in Chennai. Buy DTCP approved residential plots, completed layouts & ongoing projects. Contact: +91 98401 69572."
+        description="SVR IREAL CITY – ISO 9001:2015 certified real estate developer in Chennai. Buy DTCP approved residential plots, completed layouts & ongoing projects. Contact: +91 99401 69572."
         path="/"
       />
       <Hero />

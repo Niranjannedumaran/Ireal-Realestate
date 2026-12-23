@@ -35,11 +35,11 @@ export default function LocationPage() {
 
   const path = `/locations/${slugify(site.name)}`;
   const needle = site.name.toLowerCase();
-  const matchingProjects = PROJECTS.filter(p =>
-    `${p.title} ${p.location} ${p.description}`.toLowerCase().includes(needle)
-  );
+  const matchingProjects = site.projectIds?.length
+    ? site.projectIds.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean)
+    : PROJECTS.filter(p => `${p.title} ${p.location} ${p.description}`.toLowerCase().includes(needle));
   const hasMatches = matchingProjects.length > 0;
-  const relatedProjects = (hasMatches ? matchingProjects : PROJECTS.filter(p => p.projectStatus === 'completed')).slice(0, 3);
+  const relatedProjects = hasMatches ? matchingProjects : PROJECTS.filter(p => p.projectStatus === 'completed').slice(0, 3);
   const otherLocations = SITES.filter(s => s.name !== site.name);
   const metaDescription = `${site.name} (${site.tag}): ${site.description} Ideal for ${site.idealFor}.`;
   const waQuery = `Hi ${OWNER_NAME}, I'd like to know more about plots and projects in ${site.name}.`;

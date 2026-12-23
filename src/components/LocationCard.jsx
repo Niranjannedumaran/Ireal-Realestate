@@ -23,6 +23,11 @@ export default function LocationCard({ site, compact = false }) {
         <div className="text-xs text-stone-400 mb-5">
           <span className="text-amber-400 font-semibold">Ideal for:</span>{' '}
           <span className="text-stone-200 font-medium">{site.idealFor}</span>
+          {site.projectIds?.length > 0 && (
+            <div className="mt-1.5 text-[11px] text-emerald-300 font-semibold">
+              {site.projectIds.length} SVR Project{site.projectIds.length !== 1 ? 's' : ''} in this belt
+            </div>
+          )}
         </div>
       </div>
       <span className="w-full py-2.5 rounded-xl bg-stone-700 group-hover:bg-amber-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">

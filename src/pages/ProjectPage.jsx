@@ -76,7 +76,7 @@ export default function ProjectPage() {
           '@type': 'RealEstateAgent',
           name: 'SVR IREAL CITY',
           url: SITE_URL,
-          telephone: '+919840169572',
+          telephone: '+919940169572',
         },
       },
       {
