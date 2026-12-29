@@ -15,7 +15,7 @@ import Milestones from '../components/Milestones';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import LocationsSection from '../components/LocationsSection';
 import { observeRevealItems, setupScrollReveals, setupPathAnimations, setupPortfolioCarousel, setupJourneyObserver, setupSmoothScroll, setupCounters, setupVideoObserver, cleanupAnimations } from '../hooks/useAnimations';
-import { CONFIG, getWhatsAppUrl } from '../data/config';
+import { CONFIG, OWNER_NAME, getWhatsAppUrl } from '../data/config';
 import { PROJECTS } from '../data/projects';
 import ProjectModal from '../components/ProjectModal';
 
